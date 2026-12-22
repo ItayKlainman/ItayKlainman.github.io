@@ -40,7 +40,7 @@ p { margin:0; text-wrap:pretty; }
 .bar { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:4px 28px; padding-block:22px; }
 .bar a, .links a { color:var(--ink); }
 .bar a { text-decoration:none; font-weight:500; } .bar a:hover { text-decoration:underline; }
-.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,680px); gap:clamp(32px,4vw,64px); align-items:start; padding-block:12px 56px; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,680px); gap:clamp(32px,4vw,64px); align-items:start; padding-block:12px 48px; }
 h1 { font-size:clamp(44px,5.6vw,76px); letter-spacing:-.03em; }
 .lead { font-size:clamp(20px,2vw,25px); line-height:1.4; margin-top:20px; max-width:24em; font-weight:500; }
 .hero .more { margin-top:18px; max-width:34em; }
@@ -50,7 +50,8 @@ h1 { font-size:clamp(44px,5.6vw,76px); letter-spacing:-.03em; }
 .waves { height:calc(var(--cell)*6); background:var(--sky) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%206'%20preserveAspectRatio='none'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23fff'%20d='M0%205h1v1h-1zM1%205h1v1h-1zM2%204h1v2h-1zM3%203h1v3h-1zM4%203h1v3h-1zM5%202h1v4h-1zM6%201h1v5h-1zM7%201h1v5h-1zM8%201h1v5h-1zM9%202h1v4h-1zM10%202h1v4h-1zM11%203h1v3h-1zM12%203h1v3h-1zM13%204h1v2h-1zM14%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM18%205h1v1h-1zM19%205h1v1h-1zM20%205h1v1h-1zM21%204h1v2h-1zM22%204h1v2h-1zM23%203h1v3h-1zM24%203h1v3h-1zM25%203h1v3h-1zM26%204h1v2h-1zM27%204h1v2h-1zM28%205h1v1h-1zM29%205h1v1h-1zM30%205h1v1h-1zM31%205h1v1h-1zM32%205h1v1h-1zM33%205h1v1h-1zM34%204h1v2h-1zM35%203h1v3h-1zM36%202h1v4h-1zM37%202h1v4h-1zM38%201h1v5h-1zM39%200h1v6h-1zM40%200h1v6h-1zM41%200h1v6h-1zM42%201h1v5h-1zM43%201h1v5h-1zM44%202h1v4h-1zM45%203h1v3h-1zM46%203h1v3h-1zM47%203h1v3h-1zM48%204h1v2h-1zM49%205h1v1h-1zM50%205h1v1h-1zM51%205h1v1h-1zM52%205h1v1h-1zM53%205h1v1h-1zM54%205h1v1h-1zM55%205h1v1h-1zM56%205h1v1h-1zM57%204h1v2h-1zM58%204h1v2h-1zM59%204h1v2h-1zM60%205h1v1h-1zM61%205h1v1h-1zM62%205h1v1h-1zM63%205h1v1h-1z'/%3E%3C/svg%3E") repeat-x left bottom / calc(var(--cell)*64) calc(var(--cell)*6); }
 
 /* the level lab */
-.lab { background:#fff; border-radius:6px; padding:16px; }
+.lab { position:relative; background:#fff; border-radius:6px; padding:16px; }
+#fx { position:absolute; inset:0; width:100%; height:100%; max-width:none; pointer-events:none; z-index:2; }
 .lab button, .batch button, .again { font:500 15px/1.1 Rubik,"Segoe UI",sans-serif; color:var(--ink); cursor:pointer; }
 .pics { display:flex; flex-wrap:wrap; gap:6px; }
 .pics button { background:var(--shade); border:0; border-radius:4px; padding:5px; min-height:48px; min-width:48px; display:grid; place-items:center; }
@@ -65,6 +66,8 @@ h1 { font-size:clamp(44px,5.6vw,76px); letter-spacing:-.03em; }
 .bus { position:relative; display:grid; place-items:center; width:54px; height:28px; border-radius:7px 7px 4px 4px; background:var(--c); color:var(--ink); font-weight:700; font-size:15px; font-variant-numeric:tabular-nums; box-shadow:inset 0 0 0 1.5px rgba(12,31,63,.28); }
 .bus.dark { color:#fff; }
 .bus::before, .bus::after { content:""; position:absolute; bottom:-4px; width:9px; height:9px; border-radius:50%; background:var(--ink); } .bus::before { left:9px; } .bus::after { right:9px; }
+.spots .bus { z-index:3; } .bus.bump { animation:bump .16s; } .bus.off { animation:off .32s ease-in forwards; }
+@keyframes bump { 40% { transform:scale(1.13); } } @keyframes off { 25% { transform:translateX(-5px); } 100% { transform:translateX(70px); opacity:0; } }
 .side { display:flex; flex-direction:column; min-width:0; }
 .status { font-weight:700; font-size:15px; line-height:1.3; min-height:60px; display:flex; align-items:center; padding:8px 12px; border-radius:3px; background:var(--shade); }
 .status.good { background:var(--good); color:#fff; } .status.bad { background:var(--bad); color:#fff; }
@@ -89,7 +92,7 @@ h1 { font-size:clamp(44px,5.6vw,76px); letter-spacing:-.03em; }
 .tiers button:hover { background:var(--shade); } .tiers [aria-pressed=true], .tiers [aria-pressed=true]:hover { background:#fad94d; font-weight:700; }
 .tiers button:focus-visible { outline-offset:-3px; }
 .made { font-size:15px; line-height:1.45; margin-top:12px; color:var(--soft); }
-.how { margin-top:clamp(36px,5vw,64px); max-width:30em; } .how h2 { font-size:22px; } .how p { margin-top:10px; }
+.how { margin-top:clamp(36px,5vw,64px); max-width:30em; } .how h2 { font-size:22px; } .how p { margin-top:10px; } .how ol { margin:12px 0 0; padding-left:1.3em; } .how li { margin-top:6px; padding-left:4px; } .how li::marker { font-weight:700; }
 .lab { user-select:none; -webkit-user-select:none; }
 
 /* the live batch */
@@ -176,12 +179,18 @@ footer :focus-visible { outline-color:#fad94d; }
       </div>
       <div class="how">
         <h2>Try my level generator</h2>
-        <p>It turns any picture into a puzzle that can be won. Pull a bus from the front of a line and it collects every pixel of its color it can reach from outside. If all five spots fill up with stuck buses, you lose.</p>
-        <p>After each move, the solver searches ahead and tells you if you can still win.</p>
+        <p>It turns any picture into a puzzle, and proves the puzzle can be won. You win by clearing the whole picture:</p>
+        <ol>
+          <li>Press a bus. It collects pixels of its own color, and the number is how many it has room for.</li>
+          <li>A bus only reaches pixels with a clear path from the outside, so you peel the picture layer by layer.</li>
+          <li>Full buses drive off. Others wait in one of the five spots, and if all five get stuck, you lose.</li>
+        </ol>
+        <p>After each move, the solver looks ahead and tells you if you can still win.</p>
       </div>
     </div>
     <div>
       <div class="lab" id="lab" role="group" aria-label="Level generator demo">
+        <canvas id="fx" aria-hidden="true"></canvas>
         <div class="pics" role="group" aria-label="Pick a picture"><button type="button" id="draw" aria-pressed="false">Draw your own</button></div>
         <div class="play">
           <div><canvas id="board" width="600" height="600" role="img" aria-label="The level"></canvas><ul class="spots" id="spots" aria-hidden="true"></ul></div>
@@ -472,8 +481,8 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
   function drawPic(cv, p, size) { const d = Math.max(1, Math.round((size * (devicePixelRatio || 1)) / N)), g = cv.getContext('2d'); cv.width = cv.height = d * N; p.grid.forEach((c, i) => { if (c >= 0) { g.fillStyle = p.hex[c]; g.fillRect((i % N) * d, ((i / N) | 0) * d, d, d); } }); }
 
   /* ---------- the board ---------- */
-  const cv = $('board'), g = cv.getContext('2d'); let S = 12, line = 1, view = [], hex = [], pen = null;
-  function paintCell(i) { const c = view[i]; g.fillStyle = c >= 0 ? hex[c] : '#e4f1fd'; g.fillRect((i % N) * S + line, ((i / N) | 0) * S + line, S - line, S - line); }
+  const cv = $('board'), g = cv.getContext('2d'); let S = 12, line = 1, view = [], hex = [], pen = null, lit = null;
+  function paintCell(i) { const c = view[i]; g.globalAlpha = lit && c >= 0 && !lit.has(i) ? 0.28 : 1; g.fillStyle = c >= 0 ? hex[c] : '#e4f1fd'; g.fillRect((i % N) * S + line, ((i / N) | 0) * S + line, S - line, S - line); g.globalAlpha = 1; }
   function paintAll() { g.fillStyle = '#b9d3ec'; g.fillRect(0, 0, cv.width, cv.height); for (let i = 0; i < NN; i++) paintCell(i); if (pen) { g.strokeStyle = '#0c1f3f'; g.lineWidth = line * 3; g.strokeRect(pen.x * S, pen.y * S, S * 2, S * 2); } }
   function size() { const d = devicePixelRatio || 1; S = Math.max(4, Math.round((cv.clientWidth * d) / N)); line = Math.max(1, Math.round(S / 14)); cv.width = cv.height = N * S + line; paintAll(); }
 
@@ -489,7 +498,7 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
       const d = document.createElement('div'), h = st.head[k];
       col.slice(h, h + 6).forEach((bus, i) => {
         if (i) return d.insertAdjacentHTML('beforeend', busHTML(bus.c, bus.n));
-        const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = busHTML(bus.c, bus.n); b.setAttribute('aria-label', `Pull the ${L.names[bus.c]} bus, room for ${bus.n}`); b.onclick = () => pullByHand(k); d.append(b);
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = busHTML(bus.c, bus.n); b.setAttribute('aria-label', `Pull the ${L.names[bus.c]} bus, room for ${bus.n}`); b.onclick = () => pullByHand(k); if (!playing) { b.onpointerenter = (e) => e.pointerType === 'mouse' && !playing && light(k); b.onpointerleave = () => lit && light(null); b.onfocus = () => b.matches(':focus-visible') && light(k); b.onblur = () => lit && light(null); } d.append(b);
         if (focus === String(k)) queueMicrotask(() => b.focus({ preventScroll: true }));
       });
       if (col.length - h > 6) d.insertAdjacentHTML('beforeend', `<small>+${col.length - h - 6} more</small>`);
@@ -503,37 +512,69 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
   }
   function reset(to = []) { pulls = to; st = new E.State(L.b, L.q); for (const k of to) st.pull(k); view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); drawQueue(); buttons(); }
 
-  // move one bus, then let its passengers collect their pixels
+  /* ---------- things that fly between the board and the buses ---------- */
+  const fx = $('fx'), fg = fx.getContext('2d'); let bits = [], flying = false;
+  const spotAt = (a) => { const l = $('lab').getBoundingClientRect(), s = $('spots').children[a].getBoundingClientRect(); return [s.left + s.width / 2 - l.left, s.top + s.height / 2 - l.top]; };
+  const cellAt = (i) => { const l = $('lab').getBoundingClientRect(), c = cv.getBoundingClientRect(), w = c.width / N; return [c.left - l.left + ((i % N) + 0.5) * w, c.top - l.top + (((i / N) | 0) + 0.5) * w, w]; };
+  function fly(bit) { bits.push(bit); if (flying) return; flying = true; const d = devicePixelRatio || 1; fx.width = fx.clientWidth * d; fx.height = fx.clientHeight * d; requestAnimationFrame(loop); }
+  function loop(t) {
+    const d = devicePixelRatio || 1; fg.setTransform(d, 0, 0, d, 0, 0); fg.clearRect(0, 0, fx.clientWidth, fx.clientHeight);
+    bits = bits.filter((b) => {
+      const p = Math.min(1, (t - b.t0) / b.ms); if (p < 0) return true; if (p >= 1) { b.land?.(); return false; }
+      const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2, x = b.from[0] + (b.to[0] - b.from[0]) * e, y = b.from[1] + (b.to[1] - b.from[1]) * e - Math.sin(p * Math.PI) * b.lift, s = b.size * (1.25 - 0.55 * p);
+      fg.save(); fg.translate(x, y); fg.rotate(b.spin * p); fg.fillStyle = b.color; fg.fillRect(-s / 2, -s / 2, s, s); fg.strokeStyle = 'rgba(12,31,63,.45)'; fg.lineWidth = 1; fg.strokeRect(-s / 2, -s / 2, s, s); fg.restore(); return true;
+    });
+    if (bits.length) requestAnimationFrame(loop); else { flying = false; fg.clearRect(0, 0, fx.clientWidth, fx.clientHeight); }
+  }
+  const spotBus = (a) => $('spots').children[a]?.firstElementChild;
+  function setSpot(a, s, leaving) { shownSpots[a] = s; const li = $('spots').children[a]; if (leaving && li.firstElementChild) { const b = li.firstElementChild; b.textContent = ''; b.classList.add('off'); b.addEventListener('animationend', () => b.remove(), { once: true }); } else li.innerHTML = s ? busHTML(s.c, s.n) : ''; }
+
+  // the pixels a bus would collect right now, lit up while you point at it
+  function light(k) { if (k === null || making || !st || st.free() < 0 || !st.can(k)) lit = null; else { const s = st.clone(), log = [], a = s.free(); s.pull(k, log); lit = new Set(log.filter((x) => x[0] === a).map((x) => x[1])); } paintAll(); }
+
+  // move one bus into a spot, then let it collect its pixels
   function pull(k, quick) {
-    const log = [], at = st.free(), bus = L.q[k][st.head[k]]; st.pull(k, log); pulls.push(k); shownSpots[at] = { ...bus }; drawQueue(); drawSpots(); buttons();
+    light(null); const log = [], at = st.free(), bus = L.q[k][st.head[k]], front = $('queue').children[k]?.querySelector('.bus')?.getBoundingClientRect(); st.pull(k, log); pulls.push(k); drawQueue(); setSpot(at, { ...bus }); buttons();
     busy = new Promise((done) => {
-      const finish = () => { view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); done(); };
-      if (still) return finish(); const t0 = performance.now(), dur = Math.min(quick ? 420 : 650, 90 + log.length * 13); let i = 0;
-      const step = (t) => {
-        const upto = Math.ceil(Math.min(1, (t - t0) / dur) * log.length); let changed = false;
-        for (; i < upto; i++) { const [a, cell] = log[i]; view[cell] = -1; paintCell(cell); changed = true; const s = shownSpots[a]; if (s && !--s.n) shownSpots[a] = null; }
-        if (changed) drawSpots(); if (t - t0 < dur) requestAnimationFrame(step); else finish();
-      }; requestAnimationFrame(step);
+      const mine = st, finish = () => { if (st === mine) { view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); } done(); };
+      if (still) return finish();
+      const drive = quick ? 170 : 240, air = quick ? 300 : 420, spread = Math.min(quick ? 420 : 620, log.length * 17), b = spotBus(at), to = b.getBoundingClientRect(), t0 = performance.now() + drive;
+      if (front) b.animate([{ transform: `translate(${front.left - to.left}px,${front.top - to.top}px)` }, { transform: 'none' }], { duration: drive, easing: 'cubic-bezier(.3,0,.2,1)' });
+      if (!log.length) { b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 220, delay: drive }); return setTimeout(finish, drive + 260); }
+      const places = [0, 1, 2, 3, 4].map(spotAt); let left = log.length;
+      log.forEach(([a, cell], i) => {
+        const [x, y, w] = cellAt(cell), when = t0 + (i / log.length) * spread, color = hex[view[cell]];
+        setTimeout(() => { if (view[cell] >= 0 && L) { view[cell] = -1; paintCell(cell); } }, when - performance.now());
+        fly({ t0: when, ms: air, from: [x, y], to: places[a], size: w, color, lift: 24 + (i % 5) * 9, spin: i % 2 ? 2.4 : -2.4, land() {
+          const s = shownSpots[a]; if (s) { s.n--; if (s.n > 0) { const e = spotBus(a); if (e) { e.textContent = s.n; e.classList.toggle('bump'); } } else setSpot(a, null, true); }
+          if (!--left) setTimeout(finish, quick ? 40 : 90);
+        } });
+      });
     });
     return busy;
   }
   let seen = true; if ('IntersectionObserver' in window) new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe(cv);
   async function solverPlays(path) {
     const me = ++token; playing = true; buttons(); say('The solver is playing', 'go');
-    for (const k of path) { while (auto && (!seen || document.hidden)) { await wait(300); if (me !== token) return; } if (me !== token) return; await pull(k, auto); if (me !== token) return; await wait(still ? 0 : 130); }
+    for (const k of path) { while (auto && (!seen || document.hidden)) { await wait(300); if (me !== token) return; } if (me !== token) return; await pull(k, true); if (me !== token) return; await wait(still ? 0 : 60); }
     if (me !== token) return; playing = false; buttons(); say('Won. Every pixel collected', 'good');
     if (auto) { await wait(1900); if (me === token && auto) { idx = (idx + 1) % CHIPS.length; tier = (tier + 1) % 5; tiers(); make(pic(CHIPS[idx]), true); } }
   }
-  async function judge() {
+  async function judge(waits) {
     const me = ++token, n = pulls.length; rest = null; buttons();
     if (st.won()) return say(`You won, in ${n} moves`, 'good');
     say('Checking your move', 'go'); const r = await ask({ job: 'solve', grid: L.grid, q: L.q, pulls: pulls.slice() }); if (me !== token) return;
     const looked = r.nodes.toLocaleString('en-US') + (r.nodes === 1 ? ' position' : ' positions');
-    if (r.outcome === 'win') { rest = r.path; say('You can still win from here', 'good'); }
+    if (r.outcome === 'win') { rest = r.path; say(waits ? 'Nothing in reach yet, so it waits. You can still win' : 'You can still win from here', 'good'); }
     else if (r.outcome === 'impossible') say(st.free() < 0 ? 'Stuck: all five spots are taken' : `That move lost it. The solver checked ${looked}, none can win`, 'bad');
     else say(`Not sure: the solver stopped after ${looked}`, 'go');
   }
-  async function pullByHand(k) { if (making) return; auto = false; token++; playing = false; await busy; if (drawing || !st.can(k) || st.free() < 0) return buttons(); await pull(k); judge(); }
+  // fast clicks wait in line, so moves never overlap
+  let line2 = Promise.resolve();
+  function pullByHand(k) {
+    if (making) return; auto = false; token++; playing = false; const level = L;
+    line2 = line2.then(async () => { await busy; if (drawing || making || L !== level || !st.can(k) || st.free() < 0) return buttons(); const before = st.left; say('Collecting', 'go'); await pull(k); if (L === level) await judge(before === st.left); });
+  }
 
   let last = null;
   async function make(p, thenPlay, ready) {
