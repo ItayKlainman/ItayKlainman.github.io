@@ -580,7 +580,7 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
     $('solver').textContent = playing ? 'Pause' : 'Let the solver play'; $('undo').disabled = $('again').disabled = !pulls.length || drawing; $('solver').disabled = drawing || !L;
     $('count').textContent = L && !drawing ? `${pulls.length} of ${L.q.reduce((n, c) => n + c.length, 0)} buses` : '';
   }
-  function reset(to = []) { pulls = to; st = new E.State(L.b, L.q); for (const k of to) st.pull(k); view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); drawQueue(); buttons(); }
+  function reset(to = []) { pulls = to; st = new E.State(L.b, L.q); for (const k of to) st.pull(k); view = Array.from(st.cell); pending.clear(); goneAt.clear(); lit = null; shownSpots = spotsNow().map((q, v) => q && { ...q, v }); mates = shownSpots.slice(); paintAll(); drawSpots(); drawQueue(); buttons(); }
 
   /* ---------- things that fly between the board and the buses ---------- */
   const fx = $('fx'), fg = fx.getContext('2d'); let bits = [], flying = false;
@@ -601,54 +601,45 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
   function setSpot(a, s, leaving) { shownSpots[a] = s; const li = $('spots').children[a]; if (leaving && li.firstElementChild) { const b = li.firstElementChild; b.textContent = ''; b.classList.remove('busy', 'bump'); b.classList.add('off'); b.addEventListener('animationend', () => b.remove(), { once: true }); } else li.innerHTML = s ? busHTML(s.c, s.n) : ''; }
 
   // the pixels a bus would collect right now, lit up while you point at it
-  function light(k) { if (k === null || making || !st || st.free() < 0 || !st.can(k)) lit = null; else { const s = st.clone(), log = [], a = s.free(); s.pull(k, log); lit = new Set(log.filter((x) => x[0] === a).map((x) => x[1])); } paintAll(); }
+  function light(k) { if (k === null || making || !st || st.free() < 0 || !st.can(k)) lit = pending.size ? pending : null; else { const s = st.clone(), log = [], a = s.free(); s.pull(k, log); lit = new Set(log.filter((x) => x[0] === a).map((x) => x[1])); } paintAll(); }
 
-  // one move, told slowly: the bus parks, its pixels light up, then they fly over and count it down
-  function pull(k, quick) {
-    light(null); const log = [], at = st.free(), bus = L.q[k][st.head[k]], front = $('queue').children[k]?.querySelector('.bus')?.getBoundingClientRect(); st.pull(k, log); pulls.push(k); drawQueue(); setSpot(at, { ...bus }); buttons();
-    const f = quick ? 0.72 : 1, color = L.names[bus.c], own = log.filter((x) => x[0] === at).length; $('status').setAttribute('aria-live', quick ? 'off' : 'polite'); say(own ? `The ${color} bus collects ${own} ${color} ${own === 1 ? 'pixel' : 'pixels'}` : `No ${color} pixels in reach. This bus waits`, 'go');
-    busy = new Promise((done) => {
-      const mine = st, finish = () => { lit = null; if (st === mine) { view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); } done(); };
-      const drive = 380 / f, hold = 420 / f, air = 760 / f, spread = Math.min(1150, log.length * 60) / f, b = spotBus(at), to = b.getBoundingClientRect(), t0 = performance.now() + drive + hold; b.classList.add('busy');
-      if (front) b.animate([{ transform: `translate(${front.left - to.left}px,${front.top - to.top}px)` }, { transform: 'none' }], { duration: drive, easing: 'cubic-bezier(.3,0,.2,1)' });
-      if (!log.length) { b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: 260, delay: drive }); return setTimeout(finish, drive + 620 / f); }
-      setTimeout(() => { if (st === mine) { lit = new Set(log.map((x) => x[1])); paintAll(); } }, drive * 0.5);
-      const places = [0, 1, 2, 3, 4].map(spotAt); let left = log.length;
+  // one bus: it parks, its pixels light up, then they fly over and count it down. Several can be on the move at once
+  let aloft = 0, mates = Array(5).fill(null), epoch = 0; const pending = new Set(), goneAt = new Map();
+  const HAND = { drive: 380, hold: 420, air: 760, spread: (n) => Math.min(1150, n * 60) }, DEMO = { drive: 528, hold: 583, air: 1056, spread: (n) => Math.min(1597, n * 83) };
+  function send(k, { drive, hold, air, spread, quiet }) {
+    const mine = st, log = [], a0 = st.free(), bus = { ...L.q[k][st.head[k]] }, front = $('queue').children[k]?.querySelector('.bus')?.getBoundingClientRect(); st.pull(k, log); pulls.push(k); mates[a0] = bus; const crew = mates.slice();
+    bus.v = shownSpots.indexOf(null); if (bus.v < 0) bus.v = shownSpots.reduce((m, q, x) => (!crew.includes(q) && (m < 0 || q.n < shownSpots[m].n) ? x : m), -1); if (bus.v < 0) bus.v = a0;
+    drawQueue(); setSpot(bus.v, bus); buttons(); light(null); const b = spotBus(bus.v), to = b.getBoundingClientRect(), now = performance.now(), t0 = now + drive + hold; b.classList.add('busy');
+    if (front) b.animate([{ transform: `translate(${front.left - to.left}px,${front.top - to.top}px)` }, { transform: 'none' }], { duration: drive || 1, easing: 'cubic-bezier(.3,0,.2,1)' });
+    if (!quiet) { const own = log.filter((x) => x[0] === a0).length, color = L.names[bus.c]; $('status').setAttribute('aria-live', playing ? 'off' : 'polite'); say(own ? `The ${color} bus collects ${own} ${color} ${own === 1 ? 'pixel' : 'pixels'}` : `No ${color} pixels in reach. This bus waits`, 'go'); }
+    const done = new Promise((ok) => {
+      let left = log.length; if (!left) { if (!quiet) b.animate([{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: 260, delay: drive }); b.classList.remove('busy'); return setTimeout(ok, quiet ? 0 : drive + 420); }
+      if (!pending.size && !aloft) goneAt.clear(); aloft += left; if (!quiet) setTimeout(() => { if (st !== mine) return; log.forEach((x) => goneAt.get(x[1]) > performance.now() && pending.add(x[1])); light(null); }, drive * 0.5);
+      const places = [0, 1, 2, 3, 4].map(spotAt), span = spread(left);
       log.forEach(([a, cell], i) => {
-        const [x, y, w] = cellAt(cell), when = t0 + (i / log.length) * spread, c = hex[view[cell]];
-        setTimeout(() => { if (st === mine && view[cell] >= 0) { view[cell] = -1; paintCell(cell); } }, when - performance.now());
-        fly({ t0: when, ms: air, from: [x, y], to: places[a], size: w, color: c, lift: 34 + (i % 5) * 11, spin: i % 2 ? 3 : -3, land() {
-          if (st === mine) { const s = shownSpots[a]; if (s) { s.n--; if (s.n > 0) { const e = spotBus(a); if (e) { e.textContent = s.n; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } } else setSpot(a, null, true); } }
-          if (!--left) setTimeout(finish, 240 / f);
+        // a pixel never leaves before one that was covering it
+        const near = [cell % N ? cell - 1 : -1, cell % N < N - 1 ? cell + 1 : -1, cell - N, cell + N].map((q) => (q < 0 || q >= NN || view[q] < 0 ? 0 : goneAt.get(q) ?? Infinity)), open = Math.min(...near), when = Math.max(t0 + (i / log.length) * span, open < Infinity && open ? open + 25 : 0); goneAt.set(cell, when);
+        const [x, y, w] = cellAt(cell), c = hex[view[cell]], o = crew[a];
+        setTimeout(() => { if (st !== mine) return; pending.delete(cell); if (view[cell] >= 0) { view[cell] = -1; if (lit === pending && !pending.size) light(null); else paintCell(cell); } }, when - performance.now());
+        fly({ t0: when, ms: air, from: [x, y], to: places[o.v], size: w, color: c, lift: 30 + (i % 5) * 11, spin: i % 2 ? 3 : -3, land() {
+          if (st === mine) { o.n--; if (shownSpots[o.v] === o) { const e = spotBus(o.v); if (!o.n) setSpot(o.v, null, true); else if (e) { e.textContent = o.n; if (!quiet) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } } } }
+          aloft--; if (!--left) { if (st === mine && o.n && shownSpots[bus.v] === bus) spotBus(bus.v)?.classList.remove('busy'); ok(); }
         } });
       });
     });
-    return busy;
+    busy = Promise.all([busy, done]).then(() => { if (st === mine && !aloft) { pending.clear(); view = Array.from(st.cell); light(null); } });
+    return done;
   }
   let seen = true; if ('IntersectionObserver' in window) new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe(cv);
   // the whole level in one run: buses leave at a steady beat, and their pixels overlap in the air
-  let aloft = 0;
-  function dash(k, gap) {
-    light(null); const log = [], at = st.free(), bus = L.q[k][st.head[k]], front = $('queue').children[k]?.querySelector('.bus')?.getBoundingClientRect(), mine = st; st.pull(k, log); pulls.push(k); drawQueue(); setSpot(at, { ...bus }); buttons(); const b = spotBus(at), to = b.getBoundingClientRect(), hop = Math.min(200, gap * 1.4), air = 400, t0 = performance.now() + hop * 0.6; b.classList.add('busy');
-    if (front) b.animate([{ transform: `translate(${front.left - to.left}px,${front.top - to.top}px)` }, { transform: 'none' }], { duration: hop, easing: 'cubic-bezier(.3,0,.2,1)' });
-    const places = [0, 1, 2, 3, 4].map(spotAt), owners = shownSpots.slice(), done = new Promise((ok) => {
-      let left = log.length; if (!left) return ok(); aloft += left;
-      log.forEach(([a, cell], i) => {
-        const [x, y, w] = cellAt(cell), when = t0 + (i / log.length) * gap * 0.9, c = hex[view[cell]];
-        setTimeout(() => { if (st === mine && view[cell] >= 0) { view[cell] = -1; paintCell(cell); } }, when - performance.now());
-        fly({ t0: when, ms: air, from: [x, y], to: places[a], size: w, color: c, lift: 26 + (i % 5) * 10, spin: i % 2 ? 3 : -3, land() { const s = owners[a]; if (st === mine && s && shownSpots[a] === s) { s.n--; if (s.n > 0) { const e = spotBus(a); if (e) e.textContent = s.n; } else setSpot(a, null, true); } aloft--; if (!--left) ok(); } });
-      });
-    });
-    return (busy = Promise.all([busy, done]).then(() => { if (st === mine && !aloft) { view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); } }));
-  }
   async function solverRuns(path) {
     const me = ++token, gap = 4000 / Math.max(1, path.length), t0 = performance.now(); playing = true; buttons(); $('status').setAttribute('aria-live', 'off'); say('The solver is playing', 'go');
-    for (let i = 0; i < path.length; i++) { const late = t0 + i * gap - performance.now(); if (late > 1) await wait(late); if (me !== token) return; dash(path[i], gap); }
+    for (let i = 0; i < path.length; i++) { const late = t0 + i * gap - performance.now(); if (late > 1) await wait(late); if (me !== token) return; send(path[i], { drive: Math.min(200, gap * 1.4) * 0.6, hold: 0, air: 400, spread: () => gap * 0.9, quiet: true }); }
     await busy; if (me !== token) return; playing = false; buttons(); $('status').setAttribute('aria-live', 'polite'); say(`Won. ${pulls.length} buses, every pixel collected`, 'good');
   }
   async function solverPlays(path) {
     const me = ++token; playing = true; buttons(); 
-    for (const k of path) { while (auto && (!seen || document.hidden)) { await wait(300); if (me !== token) return; } if (me !== token) return; { const next = $('queue').children[k]?.querySelector('.bus'); next?.classList.add('next'); light(k); say(`Next, the ${L.names[L.q[k][st.head[k]].c]} bus`, 'go'); await wait(750); if (me !== token) { next?.classList.remove('next'); return light(null); } } await pull(k, true); if (me !== token) return; await wait(420); }
+    for (const k of path) { while (auto && (!seen || document.hidden)) { await wait(300); if (me !== token) return; } if (me !== token) return; { const next = $('queue').children[k]?.querySelector('.bus'); next?.classList.add('next'); light(k); say(`Next, the ${L.names[L.q[k][st.head[k]].c]} bus`, 'go'); await wait(750); if (me !== token) { next?.classList.remove('next'); return light(null); } } await send(k, DEMO); if (me !== token) return; await wait(620); }
     if (me !== token) return; playing = false; buttons(); say('Won. Every pixel collected', 'good');
     if (auto) { await wait(1900); if (me === token && auto) { idx = (idx + 1) % CHIPS.length; tier = (tier + 1) % 5; tiers(); make(pic(CHIPS[idx]), true); } }
   }
@@ -661,12 +652,15 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
     else if (r.outcome === 'impossible') say(st.free() < 0 ? 'Stuck: all five spots are taken' : `That move lost it. The solver checked ${looked}, none can win`, 'bad');
     else say(`Not sure: the solver stopped after ${looked}`, 'go');
   }
-  // fast clicks wait in line, so moves never overlap
+  // press as many buses as you like: each sets off at once, and only waits if every spot on screen is still in use
   let line2 = Promise.resolve();
   function pullByHand(k) {
-    if (making) return; auto = false; token++; playing = false; const level = L;
-    line2 = line2.then(async () => { await busy; if (drawing || making || L !== level || !st.can(k) || st.free() < 0) return buttons(); const before = st.left; await pull(k); if (L === level) await judge(before === st.left); });
+    if (making) return; auto = false; token++; playing = false; const level = L, era = epoch, ok = () => L === level && era === epoch && !drawing && !making && st.can(k) && st.free() >= 0;
+    const go = () => { if (!ok()) return buttons(); const before = st.left, mine = st; const landed = send(k, HAND), n = pulls.length, waits = before === st.left; landed.then(() => busy).then(() => { if (st === mine && L === level && pulls.length === n && !playing) judge(waits); }); };
+    if (!queued && shownSpots.includes(null)) return go();
+    queued++; line2 = line2.then(async () => { while (ok() && !shownSpots.includes(null)) await wait(30); queued--; go(); });
   }
+  let queued = 0;
 
   let last = null;
   async function make(p, thenPlay, ready) {
@@ -705,18 +699,18 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
   $('draw').onclick = startDrawing;
   const tiers = () => [...$('tiers').children].forEach((b, i) => b.setAttribute('aria-pressed', i === tier));
   E.TIERS.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.name; b.onclick = () => { auto = false; tier = i; tiers(); if (!drawing) make(last || pic(CHIPS[idx])); }; $('tiers').append(b); }); tiers();
-  $('solver').onclick = async () => {
+  $('solver').onclick = async () => { epoch++;
     if (playing) { auto = false; token++; playing = false; await busy; rest = L.path.slice(pulls.length); if (!E.replay(L.b, L.q, [...pulls, ...rest])) rest = null; buttons(); return say('Your turn. Pull a bus', 'go'); }
     auto = false; await busy; if (st.won() || !rest) { reset(); rest = L.path; } solverRuns(rest.slice());
   };
-  $('undo').onclick = async () => { auto = false; token++; playing = false; await busy; reset(pulls.slice(0, -1)); if (pulls.length) judge(); else { rest = L.path; say('Pull a bus from the front', 'go'); } };
-  $('again').onclick = async () => { auto = false; token++; playing = false; await busy; reset(); rest = L.path; say('Pull a bus from the front', 'go'); };
+  $('undo').onclick = async () => { epoch++; auto = false; token++; playing = false; await busy; reset(pulls.slice(0, -1)); if (pulls.length) judge(); else { rest = L.path; say('Pull a bus from the front', 'go'); } };
+  $('again').onclick = async () => { epoch++; auto = false; token++; playing = false; await busy; reset(); rest = L.path; say('Pull a bus from the front', 'go'); };
 
   addEventListener('resize', size); shownSpots = Array(5).fill(null); view = pic('Fox').grid.slice(); hex = pic('Fox').hex; size(); drawSpots(); make(pic('Fox'), auto);
 
   // the secret level: a picture that says something
   const F = { H: '10001100011000111111100011000110001', I: '11111001000010000100001000010011111', R: '11110100011000111110101001001010001', E: '11111100001000011110100001000011111', M: '10001110111010110001100011000110001' }, C = (n) => DATA.colors.findIndex((c) => c[0] === n);
-  window.lab = { secret() { const cells = Array(NN).fill(-1), put = (x, y, c) => (cells[y * N + x] = c); for (let y = 3; y < 27; y++) for (let x = 0; x < N; x++) if (!((x === 0 || x === N - 1) && (y === 3 || y === 26))) put(x, y, C(x === 0 || x === N - 1 || y === 3 || y === 26 ? 'Purple' : 'Pink')); ['HIRE', 'ME'].forEach((w, r) => [...w].forEach((ch, i) => [...F[ch]].forEach((b, k) => b === '1' && put((r ? 9 : 3) + i * 6 + (k % 5), 6 + r * 10 + ((k / 5) | 0), C(r ? 'Yellow' : 'Black'))))); auto = false; tier = 1; tiers(); make({ name: 'secret', ...compact(cells) }, true); } };
+  window.lab = { state: () => ({ path: L?.path, aloft: aloft + queued, real: st.sc.map((c, i) => (c < 0 ? 0 : st.sn[i])).filter(Boolean).map(String).sort().join(), pixels: view.every((c, i) => c === st.cell[i]) }), secret() { const cells = Array(NN).fill(-1), put = (x, y, c) => (cells[y * N + x] = c); for (let y = 3; y < 27; y++) for (let x = 0; x < N; x++) if (!((x === 0 || x === N - 1) && (y === 3 || y === 26))) put(x, y, C(x === 0 || x === N - 1 || y === 3 || y === 26 ? 'Purple' : 'Pink')); ['HIRE', 'ME'].forEach((w, r) => [...w].forEach((ch, i) => [...F[ch]].forEach((b, k) => b === '1' && put((r ? 9 : 3) + i * 6 + (k % 5), 6 + r * 10 + ((k / 5) | 0), C(r ? 'Yellow' : 'Black'))))); auto = false; tier = 1; tiers(); make({ name: 'secret', ...compact(cells) }, true); } };
 
   /* ---------- a batch, made live ---------- */
   const BATCH = ['Fox', 'Turtle', 'Rocket', 'Donut', 'Bee', 'Tractor', 'Coffee', 'Grapes', 'Shark', 'Duck', 'Pizza', 'Frog', 'Snail', 'Fire truck', 'Strawberry', 'Helicopter', 'Teapot', 'Seahorse', 'Pine tree', 'Light bulb', 'School bus', 'Watermelon', 'Seashell', 'Ladybug'];
