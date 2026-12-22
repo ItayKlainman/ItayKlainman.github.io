@@ -60,6 +60,7 @@ footer{position:relative;background:var(--night);color:var(--paper);min-height:6
 .still{scroll-behavior:auto}.still #hint *,.still #play,.still .hid,.still #gems button::after,.still #gems button svg,.still .floaty *{animation:none!important}.still .motes b{opacity:.9}.still #gems button.nudge{background:rgba(255,255,255,.25);border-radius:12px}#motion{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);border:0;cursor:pointer}#motion[hidden]{display:none}
 
 .bus.next{outline:4px solid var(--sun);outline-offset:3px;border-radius:9px;animation:nextbus .45s ease-in-out infinite alternate}@keyframes nextbus{to{transform:translateY(-4px) scale(1.07)}}
+.past{margin-top:8px;max-width:44em}
 
 section{padding-block:clamp(48px,5.4vw,78px)}.quick{background:var(--ink);color:#fff}.quick .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(14px,2vw,30px);padding-block:22px 14px}.quick a{color:#fff;text-decoration:none;font-size:17px;line-height:1.3;padding:8px 0;min-height:44px}.quick b{display:block;color:var(--sun);font-size:21px}.quick a:hover b{text-decoration:underline;text-underline-offset:4px}.quick a:focus-visible{outline-color:var(--sun)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,4vw,56px);margin-top:30px;align-items:start}.wide-film{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.pair .film video{margin-top:0}.big{font-size:clamp(19px,1.6vw,23px);line-height:1.45}.block{margin-top:clamp(32px,3.4vw,48px)}.block.tight{margin-top:26px}.tight #shelf{margin-top:0;height:270px}
@@ -81,7 +82,7 @@ details{margin-top:16px}details[open]{padding-bottom:6px}summary{display:inline-
   <div class="pad" aria-hidden="true"><div><button type="button" data-k="ArrowLeft">Left</button><button type="button" data-k="ArrowRight">Right</button></div><button type="button" class="up" data-k="Space">Jump</button></div>
 </div>
 <div class="torn" style="--c:var(--ink);background-color:var(--sun)"></div>
-<nav class="quick" aria-label="At a glance"><div class="wrap"><a href="#games"><b>5 games</b> on Google Play</a><a href="#generator"><b>Level generators</b> and solvers</a><a href="#projects"><b>Level editors</b> in Unity</a><a href="#kids-game"><b>3D multiplayer</b> game for kids</a><a href="#teaching"><b>Teaching</b> game development</a><a href="#match3"><b>Match-3</b> on mobile</a></div></nav>
+<nav class="quick" aria-label="At a glance"><div class="wrap"><a href="#games"><b>Studio games</b> on Google Play</a><a href="#generator"><b>Level generators</b> and solvers</a><a href="#projects"><b>Level editors</b> in Unity</a><a href="#kids-game"><b>3D multiplayer</b> game for kids</a><a href="#teaching"><b>Teaching</b> game development</a><a href="#match3"><b>Match-3</b> on mobile</a></div></nav>
 <div class="torn" style="--c:var(--pink);background-color:var(--ink)"></div>
 <main>
 <section class="pinkb" id="generator" data-candy="right,3%,40px"><div class="wrap gen">
@@ -126,7 +127,7 @@ details{margin-top:16px}details[open]{padding-bottom:6px}summary{display:inline-
 </div></section>
 <div class="torn" style="--c:var(--sun);background-color:var(--paper)"></div>
 <section class="sunb" id="games" data-candy="left,2%,60%"><div class="wrap">
-  <h2 class="t2">Five puzzle games on Google Play</h2><p class="role">Shipped at Hoppa Games: gameplay, UI, animations, VFX and shaders, on top of the level tools.</p>
+  <h2 class="t2">Puzzle games I helped ship at Hoppa Games</h2><p class="role">I worked on gameplay, UI, animations, VFX and shaders, on top of the level tools. All five are on Google Play.</p><p class="past">I've also worked on other studio games that have since been taken down.</p>
   <ul class="games">
     <li><a href="https://play.google.com/store/apps/details?id=com.hoppaplay.cog" target="_blank" rel="noopener"><img src="img/icon-coffee-go.jpg" alt="" width="400" height="400" loading="lazy"><b>Coffee Go!</b><span>Google Play</span></a></li>
     <li><a href="https://play.google.com/store/apps/details?id=com.hoppaplay.yat" target="_blank" rel="noopener"><img src="img/icon-yarn-twist.jpg" alt="" width="400" height="400" loading="lazy"><b>Yarn Twist</b><span>Google Play</span></a></li>
