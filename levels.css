@@ -1,0 +1,66 @@
+/* Phones: the page plays as levels, one section per screen (levels.js turns it on) */
+.lv-top,.lv-nav,.lv-sheet,.lv-more{display:none}
+body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.levels [data-lv]:not(.lv-on),.levels .torn,.levels nav.quick,.levels .skip{display:none!important}
+.levels #kids-game .cap,.levels #games .past,.levels #match3 .fine{display:none}
+.levels .lv-fold:not(.open){display:none}
+.levels .lv-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:700 15px Outfit,sans-serif}
+.lv-more svg{transition:transform .2s}.lv-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* top bar: which level, progress, candies */
+.levels .lv-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;position:fixed;z-index:30;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 12px 9px;background:rgba(255,243,214,.97);border-bottom:3px solid var(--ink)}
+.lv-which{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px Outfit,sans-serif;text-align:left}
+.lv-which span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-which svg{flex:none}
+.lv-dots{order:9;flex-basis:100%;display:flex;gap:4px}
+.lv-dots i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}.lv-dots i.seen{background:var(--ink)}.lv-dots i.cur{background:var(--rose)}
+.lv-top #jar,.lv-top #sound{position:static;translate:none;flex:none;min-height:44px}
+.lv-top #jar{padding:0 12px;border-radius:999px}
+
+/* bottom: back and next */
+.levels .lv-nav{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,243,214,.97);border-top:3px solid var(--ink)}
+.levels.playing .lv-nav{display:none}
+.lv-back{width:58px;min-height:56px;flex:none;border:3px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center}
+.lv-back:disabled{opacity:.3}
+.lv-next{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;border:3px solid var(--ink);border-radius:14px;background:var(--rose);color:#fff;font:700 18px Outfit,sans-serif;box-shadow:0 4px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.lv-next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-next:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.lv-next svg{flex:none;animation:lvnudge 1.3s ease-in-out infinite}
+@keyframes lvnudge{50%{transform:translateX(5px)}}
+
+/* pick a level */
+.levels .lv-sheet{display:flex;align-items:flex-end;position:fixed;z-index:40;inset:0;background:rgba(58,6,38,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.lv-sheet.open{opacity:1;visibility:visible}
+.lv-card{width:100%;max-height:88vh;overflow:auto;box-sizing:border-box;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:var(--paper);border-top:3px solid var(--ink);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,1.15,.4,1)}
+.lv-sheet.open .lv-card{transform:none}
+.lv-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lv-head h2{margin:0;font:400 24px 'Bowlby One',sans-serif;color:var(--ink)}
+.lv-x{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center}
+.lv-card ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lv-card li button{width:100%;min-height:48px;display:flex;align-items:center;gap:12px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:600 16px Outfit,sans-serif;text-align:left}
+.lv-card li button.cur{background:var(--sun)}
+.lv-card li b{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper);font-size:14px}
+.lv-card li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--good)}
+
+/* "Try me" tags on every demo (phones and desktop) */
+.tryme{position:relative;z-index:6;display:flex;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;align-items:center;gap:7px;margin:8px 0 16px 4px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--pink);color:#fff;font:700 15px Outfit,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);animation:tryglow 1.5s ease-in-out infinite;transition:opacity .4s,transform .4s}
+.tryme::after{content:"";position:absolute;left:24px;top:calc(100% + 5px);border:8px solid transparent;border-top-color:var(--ink)}
+#hang>.tryme{position:absolute;left:50%;top:14px;margin:0;translate:-50% 0}
+.tryme svg{width:20px;height:20px;animation:trytap .9s ease-in-out infinite}
+.tryme.done{opacity:0;transform:translateY(-8px) scale(.9)}
+@keyframes tryglow{50%{box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink),0 0 22px 6px rgba(255,79,147,.55)}}
+@keyframes trytap{50%{transform:translateY(-5px)}}
+
+/* the candy counter: an icon, the count, and a +1 that pops */
+#jar{display:inline-flex;align-items:center;gap:6px}
+#jar svg{width:24px;height:24px;flex:none}
+.plus{position:fixed;z-index:45;pointer-events:none;font:400 22px 'Bowlby One',sans-serif;color:var(--pink);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+
+.still .tryme,.still .tryme svg,.still .lv-next svg{animation:none}
+
+/* level 1 on a phone: tighter, so the piñata peeks in */
+.levels #scene .bar nav{display:none}
+.levels .hi{padding-top:84px}
+.levels .hi .go a[href^="#"]{display:none}
+.levels #scene{min-height:930px}
+.levels #hang{height:420px}
+.levels #say{bottom:428px}

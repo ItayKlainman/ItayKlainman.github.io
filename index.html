@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffc930"><meta property="og:type" content="website"><meta property="og:title" content="Itay Klainman, Unity game developer"><meta property="og:description" content="Level generators, 3D voxel levels, a multiplayer game for kids. And this page is a level: press Play."><meta property="og:url" content="https://itayklainman.github.io/"><meta property="og:image" content="https://itayklainman.github.io/img/share.jpg"><link rel="canonical" href="https://itayklainman.github.io/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23ff4f93' stroke='%233a0626' stroke-width='3' stroke-linejoin='round' d='M12 17 3 10v24l9-7zM32 17l9-7v24l-9-7z'/%3E%3Ccircle cx='22' cy='22' r='11.5' fill='%23ff4f93' stroke='%233a0626' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;700&display=swap">
-<script src="sfx.js"></script><script>window.sfx || (window.sfx = Object.assign(() => {}, { recent: () => false, toggle: () => false, on: false }));</script>
+<script src="sfx.js"></script><link rel="stylesheet" href="levels.css"><script>window.sfx || (window.sfx = Object.assign(() => {}, { recent: () => false, toggle: () => false, on: false }));</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{--sun:#ffc930;--pink:#ff4f93;--rose:#c4145a;--teal:#007f79;--paper:#fff3d6;--card:#fffaf0;--ink:#3a0626;--soft:#76405f;--line:#ecd3a4;--night:#1d1033;--good:#17733a;--bad:#b3231f;--gut:clamp(20px,5vw,76px)}
@@ -174,7 +174,7 @@ details{margin-top:16px}details[open]{padding-bottom:6px}summary{display:inline-
 </main>
 <div class="torn" style="--c:var(--night);background-color:var(--rose)"></div>
 <footer id="contact" data-candy="left,44%,70px"><div id="den" aria-hidden="true"></div><div class="wrap bye"><h2 class="t2">Let's talk</h2><p style="margin-top:14px;font-size:20px">I'd be happy to hear about your team, your game, or a tool you wish you had.</p><div class="go"><a class="btn" href="mailto:Itay038@gmail.com">Itay038@gmail.com</a></div><ul><li><a href="https://www.linkedin.com/in/itay-klainman/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://itayklainman.itch.io/" target="_blank" rel="noopener">itch.io</a></li><li><a href="Itay_Klainman_CV.pdf" data-cv>Read my CV</a></li><li><button type="button" class="quit" id="quit">Quit</button></li></ul><p id="purr" role="status"></p></div></footer>
-<button type="button" id="jar" disabled>0 of 20 candies</button><div id="toast" role="status"></div><button type="button" id="runaway" tabindex="-1" aria-label="A runaway bus">Catch me</button><div id="doorway" aria-hidden="true"><div></div></div>
+<button type="button" id="jar" disabled>0 / 10</button><div id="toast" role="status"></div><button type="button" id="runaway" tabindex="-1" aria-label="A runaway bus">Catch me</button><div id="doorway" aria-hidden="true"><div></div></div>
 <script>
 const STILL = document.documentElement.classList.contains('still');
 const $ = (i) => document.getElementById(i), scene = $('scene'), CC = ['#ff4f93', '#00a7a0', '#fff3d6', '#ff8a1f', '#8b3dd6'];
@@ -184,12 +184,17 @@ const h1 = $('name'), letters = []; h1.setAttribute('aria-label', 'Itay Klainman
 const boing = (e, y = 9) => e.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,2.4,.4,1)' });
 
 /* candies: the site's coins */
-const GOAL = 20, wrapSvg = (c) => `<svg viewBox="0 0 44 44" aria-hidden="true"><path fill="${c}" stroke="#3a0626" stroke-width="2.5" stroke-linejoin="round" d="M12 17 3 10v24l9-7zM32 17l9-7v24l-9-7z"/><circle cx="22" cy="22" r="11.5" fill="${c}" stroke="#3a0626" stroke-width="2.5"/><path d="M16 26c2-8 8-10 12-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
-let sweets = 0, toastT; const say = (t) => ($('say').textContent = t);
+const GOAL = 10, wrapSvg = (c) => `<svg viewBox="0 0 44 44" aria-hidden="true"><path fill="${c}" stroke="#3a0626" stroke-width="2.5" stroke-linejoin="round" d="M12 17 3 10v24l9-7zM32 17l9-7v24l-9-7z"/><circle cx="22" cy="22" r="11.5" fill="${c}" stroke="#3a0626" stroke-width="2.5"/><path d="M16 26c2-8 8-10 12-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+let sweets = 0, toastT; const jarShow = () => { const j = $('jar'); j.innerHTML = wrapSvg(CC[0]) + `<span>${sweets < GOAL ? `${sweets} / ${GOAL}` : 'Secret level!'}</span>`; j.setAttribute('aria-label', sweets < GOAL ? `${sweets} of ${GOAL} candies found` : 'Open the secret level'); }; jarShow(); const say = (t) => ($('say').textContent = t);
 function toast(t, ms = 4200) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), ms); }
 function eat(n = 1) {
-  const was = sweets; sweets += n; if (n > 1) sfx('reward', { n }); const j = $('jar'); j.textContent = sweets < GOAL ? `${sweets} of ${GOAL} candies` : 'Open the secret level'; j.animate([{ transform: 'scale(1.2) rotate(-4deg)' }, { transform: 'none' }], 200);
-  if (was < 1) toast('Candy. There are more hidden on this page'); if (was < GOAL && sweets >= GOAL) { j.disabled = false; sfx('fanfare'); toast('You found enough candies. A secret level is open', 7000); for (let i = 0; i < 16; i++) setTimeout(() => drop(innerWidth * Math.random(), -30, true), i * 55); }
+  const was = sweets; sweets += n; if (n > 1) sfx('reward', { n }); const j = $('jar'); jarShow();
+  /* every candy counts with a little show: the jar bounces, its candy spins, a +1 floats off */
+  if (!STILL) { j.animate([{ transform: 'none' }, { transform: 'scale(1.35) rotate(-6deg)', background: '#ffc930' }, { transform: 'scale(.95) rotate(3deg)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); j.querySelector('svg')?.animate([{ transform: 'none' }, { transform: 'rotate(360deg) scale(1.35)' }, { transform: 'none' }], 520);
+    const r = j.getBoundingClientRect(), up = r.top > 120, p = document.createElement('span'); p.className = 'plus'; p.textContent = `+${n}`; p.style.cssText = `left:${r.left + r.width / 2 - 16}px;top:${up ? r.top - 10 : r.bottom - 8}px`; document.body.append(p);
+    p.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: `translateY(${up ? -12 : 12}px) scale(1.2)`, opacity: 1, offset: 0.3 }, { transform: `translateY(${up ? -42 : 42}px)`, opacity: 0 }], { duration: 1000, easing: 'ease-out' }).onfinish = () => p.remove();
+    window.burst?.(r.left + r.width / 2, r.top + r.height / 2, { size: 0.22, n: 7, flash: false, ring: false }); }
+  if (was < 1) toast(`Candy! Find ${GOAL} to open a secret level`); if (was < GOAL && sweets >= GOAL) { j.disabled = false; sfx('fanfare'); toast('You found enough candies. A secret level is open', 7000); for (let i = 0; i < 16; i++) setTimeout(() => drop(innerWidth * Math.random(), -30, true), i * 55); }
 }
 function collect(b, n = 1) { if (b.dataset.got) return; b.dataset.got = 1; const a = b.getBoundingClientRect(), t = $('jar').getBoundingClientRect(); sfx('candy', { x: a.left }); const f = b.cloneNode(true); f.className = 'candy loose'; f.style.cssText = ''; document.body.append(f); b.remove(); f.animate([{ transform: `translate(${a.left}px,${a.top}px)` }, { transform: `translate(${t.left + 24}px,${t.top}px) scale(.4)` }], { duration: 360, easing: 'ease-in' }).onfinish = () => { f.remove(); eat(n); }; }
 document.querySelectorAll('[data-candy]').forEach((s, i) => { const [side, x, y] = s.dataset.candy.split(','), b = document.createElement('button'); b.type = 'button'; b.className = 'candy hid'; b.setAttribute('aria-label', 'Hidden candy'); b.innerHTML = wrapSvg(CC[i % 5]); b.style.cssText = `${side}:${x};top:${y};animation-delay:${-i}s`; b.onclick = () => collect(b); s.append(b); });
@@ -855,6 +860,7 @@ const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"
   }
 })();
 </script>
+<script src="levels.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
