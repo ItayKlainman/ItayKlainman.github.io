@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#5fb0f7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Itay Klainman, Unity game developer">
-<meta property="og:description" content="Level editors, procedural generators, a 3D business game for kids, and 5 mobile puzzle games on Google Play.">
+<meta property="og:description" content="Level editors, procedural generators, a 3D multiplayer game for kids, and 5 mobile puzzle games on Google Play.">
 <meta property="og:url" content="https://itayklainman.github.io/">
 <meta property="og:image" content="https://itayklainman.github.io/img/startupkid-sim.jpg">
 <link rel="canonical" href="https://itayklainman.github.io/">
@@ -30,7 +30,7 @@ a { color:var(--sea); text-underline-offset:3px; text-decoration-thickness:1px; 
 a:hover { text-decoration-thickness:2px; }
 :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
 ::selection { background:#fad94d; color:var(--ink); }
-.wrap { max-width:1200px; margin:0 auto; padding-inline:var(--gutter); }
+.wrap { max-width:1280px; margin:0 auto; padding-inline:var(--gutter); }
 .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:#fff; padding:8px 14px; z-index:9; }
 h1, h2, h3 { line-height:1.12; margin:0; text-wrap:balance; font-weight:700; }
 p { margin:0; text-wrap:pretty; }
@@ -40,8 +40,8 @@ p { margin:0; text-wrap:pretty; }
 .bar { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:4px 28px; padding-block:22px; }
 .bar a, .links a { color:var(--ink); }
 .bar a { text-decoration:none; font-weight:500; } .bar a:hover { text-decoration:underline; }
-.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:clamp(32px,5vw,72px); align-items:center; padding-block:12px 56px; }
-h1 { font-size:clamp(44px,6.2vw,80px); letter-spacing:-.03em; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,680px); gap:clamp(32px,4vw,64px); align-items:start; padding-block:12px 56px; }
+h1 { font-size:clamp(44px,5.6vw,76px); letter-spacing:-.03em; }
 .lead { font-size:clamp(20px,2vw,25px); line-height:1.4; margin-top:20px; max-width:24em; font-weight:500; }
 .hero .more { margin-top:18px; max-width:34em; }
 .links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:30px; }
@@ -49,35 +49,70 @@ h1 { font-size:clamp(44px,6.2vw,80px); letter-spacing:-.03em; }
 .links .mail:hover { background:var(--sea); }
 .waves { height:calc(var(--cell)*6); background:var(--sky) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%206'%20preserveAspectRatio='none'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23fff'%20d='M0%205h1v1h-1zM1%205h1v1h-1zM2%204h1v2h-1zM3%203h1v3h-1zM4%203h1v3h-1zM5%202h1v4h-1zM6%201h1v5h-1zM7%201h1v5h-1zM8%201h1v5h-1zM9%202h1v4h-1zM10%202h1v4h-1zM11%203h1v3h-1zM12%203h1v3h-1zM13%204h1v2h-1zM14%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM18%205h1v1h-1zM19%205h1v1h-1zM20%205h1v1h-1zM21%204h1v2h-1zM22%204h1v2h-1zM23%203h1v3h-1zM24%203h1v3h-1zM25%203h1v3h-1zM26%204h1v2h-1zM27%204h1v2h-1zM28%205h1v1h-1zM29%205h1v1h-1zM30%205h1v1h-1zM31%205h1v1h-1zM32%205h1v1h-1zM33%205h1v1h-1zM34%204h1v2h-1zM35%203h1v3h-1zM36%202h1v4h-1zM37%202h1v4h-1zM38%201h1v5h-1zM39%200h1v6h-1zM40%200h1v6h-1zM41%200h1v6h-1zM42%201h1v5h-1zM43%201h1v5h-1zM44%202h1v4h-1zM45%203h1v3h-1zM46%203h1v3h-1zM47%203h1v3h-1zM48%204h1v2h-1zM49%205h1v1h-1zM50%205h1v1h-1zM51%205h1v1h-1zM52%205h1v1h-1zM53%205h1v1h-1zM54%205h1v1h-1zM55%205h1v1h-1zM56%205h1v1h-1zM57%204h1v2h-1zM58%204h1v2h-1zM59%204h1v2h-1zM60%205h1v1h-1zM61%205h1v1h-1zM62%205h1v1h-1zM63%205h1v1h-1z'/%3E%3C/svg%3E") repeat-x left bottom / calc(var(--cell)*64) calc(var(--cell)*6); }
 
-/* the little editor */
-.editor { background:#fff; border-radius:6px; padding:14px; display:grid; grid-template-columns:minmax(0,1fr) 164px; gap:14px; }
-.editor canvas { width:100%; aspect-ratio:1; cursor:crosshair; touch-action:pan-y; }
+/* the level lab */
+.lab { background:#fff; border-radius:6px; padding:16px; }
+.lab button, .batch button, .again { font:500 15px/1.1 Rubik,"Segoe UI",sans-serif; color:var(--ink); cursor:pointer; }
+.pics { display:flex; flex-wrap:wrap; gap:6px; }
+.pics button { background:var(--shade); border:0; border-radius:4px; padding:5px; min-height:48px; min-width:48px; display:grid; place-items:center; }
+.pics canvas { width:38px; height:38px; }
+.pics #draw { padding-inline:14px; margin-left:auto; }
+.pics button:hover { background:#d9eafb; } .pics [aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink); }
+.play { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:16px; margin-top:12px; }
+#board { width:100%; aspect-ratio:1; }
+.drawing #board { cursor:crosshair; touch-action:none; }
+.spots { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:10px 0 0; padding:0; }
+.spots li { height:44px; border:2px dashed #9db9d6; border-radius:5px; display:grid; place-items:center; }
+.bus { position:relative; display:grid; place-items:center; width:54px; height:28px; border-radius:7px 7px 4px 4px; background:var(--c); color:var(--ink); font-weight:700; font-size:15px; font-variant-numeric:tabular-nums; box-shadow:inset 0 0 0 1.5px rgba(12,31,63,.28); }
+.bus.dark { color:#fff; }
+.bus::before, .bus::after { content:""; position:absolute; bottom:-4px; width:9px; height:9px; border-radius:50%; background:var(--ink); } .bus::before { left:9px; } .bus::after { right:9px; }
 .side { display:flex; flex-direction:column; min-width:0; }
-.status { font-weight:700; font-size:15px; line-height:1.3; padding:8px 10px; color:#fff; background:var(--good); border-radius:3px; }
-.status.bad { background:var(--bad); }
-.checks { list-style:none; margin:10px 0 0; padding:0; font-size:14px; }
-.checks button { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:8px; width:100%; min-height:32px; padding:3px 6px; border-radius:3px; cursor:pointer; font-variant-numeric:tabular-nums; }
-.checks button:hover { background:var(--shade); }
-.checks button[aria-pressed=true] { background:var(--shade); box-shadow:inset 0 0 0 2px var(--ink); }
-.checks button:focus-visible { outline:3px solid var(--sea); outline-offset:1px; }
-.checks i { width:18px; height:18px; flex:none; }
-.checks .n { margin-left:auto; } .checks .off .n { color:var(--bad); font-weight:700; }
-.tools { margin-top:auto; padding-top:12px; display:grid; gap:6px; }
-.tools button { font:500 14px/1 Rubik,"Segoe UI",sans-serif; color:var(--ink); background:#fff; border:1px solid var(--ink); border-radius:3px; min-height:38px; cursor:pointer; }
-.tools button:hover { background:var(--ink); color:#fff; }
-.hint { grid-column:1/-1; font-size:14.5px; line-height:1.5; color:var(--soft); }
+.status { font-weight:700; font-size:15px; line-height:1.3; min-height:60px; display:flex; align-items:center; padding:8px 12px; border-radius:3px; background:var(--shade); }
+.status.good { background:var(--good); color:#fff; } .status.bad { background:var(--bad); color:#fff; }
+.queue { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; height:262px; align-content:start; }
+.queue div { display:grid; justify-items:center; gap:9px; align-content:start; }
+.queue button { background:var(--shade); border:0; border-radius:6px; width:100%; min-height:48px; display:grid; place-items:center; padding-bottom:5px; box-shadow:inset 0 0 0 2px var(--ink); }
+.queue button:hover { background:#fad94d; }
+.queue > div > .bus { opacity:.62; } .queue small { font-size:13px; color:var(--soft); }
+.count { font-size:14px; color:var(--soft); min-height:22px; margin-top:auto; font-variant-numeric:tabular-nums; }
+.pen { display:none; } .drawing .pen { display:block; } .drawing .queue { display:none; }
+#inks { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:12px 0; }
+#inks button { min-height:44px; border:1px solid rgba(12,31,63,.35); border-radius:4px; background:#fff; } #inks button:last-child { grid-column:1/-1; }
+#inks [aria-pressed=true] { box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+.pen > button { width:100%; margin-top:6px; }
+.acts { display:grid; grid-template-columns:2fr 1fr 1fr; gap:6px; margin-top:12px; }
+.acts button, .pen > button, .again { background:#fff; border:1px solid var(--ink); border-radius:4px; min-height:44px; padding:0 12px; }
+.acts button:first-child, #use { background:var(--ink); color:#fff; }
+.acts button:hover:enabled, .pen > button:hover, .again:hover:enabled { background:var(--sea); color:#fff; }
+.acts button:disabled, .again:disabled { opacity:.45; cursor:default; }
+.tiers { display:grid; grid-template-columns:repeat(5,1fr); margin-top:6px; border:1px solid var(--ink); border-radius:4px; overflow:hidden; }
+.tiers button { background:#fff; border:0; border-left:1px solid var(--line); min-height:44px; padding:0 2px; } .tiers button:first-child { border-left:0; }
+.tiers button:hover { background:var(--shade); } .tiers [aria-pressed=true], .tiers [aria-pressed=true]:hover { background:#fad94d; font-weight:700; }
+.tiers button:focus-visible { outline-offset:-3px; }
+.made { font-size:15px; line-height:1.45; margin-top:12px; color:var(--soft); }
+.how { margin-top:clamp(36px,5vw,64px); max-width:30em; } .how h2 { font-size:22px; } .how p { margin-top:10px; }
+.lab { user-select:none; -webkit-user-select:none; }
+
+/* the live batch */
+.batch { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:4px; align-items:end; margin-top:24px; min-height:222px; border-bottom:2px solid var(--ink); }
+.batch button, .batch i { background:none; border:0; padding:0 0 6px; display:grid; justify-items:center; gap:5px; min-width:0; }
+.batch i::after { content:""; width:70%; aspect-ratio:1; background:var(--shade); }
+.batch span { width:100%; background:var(--sky); border-radius:2px 2px 0 0; } .batch em { font:500 13px/1 Rubik,sans-serif; font-style:normal; font-variant-numeric:tabular-nums; }
+.batch canvas { width:100%; max-width:36px; height:auto; image-rendering:pixelated; }
+.batch button:hover span, .batch button:focus-visible span { background:var(--sea); }
+.tally { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; margin-top:16px; }
 
 /* work */
 section { padding-block:clamp(56px,8vw,104px); }
-.work h2, .plain h2 { font-size:clamp(30px,3.8vw,46px); letter-spacing:-.02em; max-width:18em; }
+.work h2, .plain h2, .intro h2 { font-size:clamp(30px,3.8vw,46px); letter-spacing:-.02em; max-width:18em; }
 .role { color:var(--soft); margin-top:12px; }
 .work .film { margin-top:32px; }
 .film video { width:100%; background:#101319; border-radius:4px; }
 .film p { font-size:15px; color:var(--soft); margin-top:10px; }
-.text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px clamp(28px,5vw,64px); margin-top:36px; }
+.text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px clamp(28px,5vw,64px); margin-top:32px; }
 .text p { max-width:36em; }
-.half { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(28px,5vw,64px); align-items:center; margin-top:clamp(40px,5vw,64px); }
-.half h3, .safe h3 { font-size:24px; } .half h3 + p { margin-top:12px; } .half p + p { margin-top:14px; }
+.work h3 { font-size:clamp(26px,2.9vw,36px); letter-spacing:-.015em; max-width:22em; } .work h4 { font-size:22px; line-height:1.2; margin:0; } .work h4 + p { margin-top:10px; max-width:42em; }
+.intro { padding-bottom:0; } .intro + section { padding-top:clamp(32px,4vw,48px); }
+.block { margin-top:clamp(44px,5vw,72px); }
 .tint { background:var(--shade); }
 .stack { margin-top:32px; font-size:15px; color:var(--soft); }
 .safe { margin-top:clamp(40px,5vw,64px); }
@@ -104,28 +139,29 @@ footer a { color:#fff; } footer .links { gap:10px 28px; } footer .links a { colo
 footer .links .mail { background:#fff; color:var(--ink); } footer .links .mail:hover { background:#fad94d; }
 footer :focus-visible { outline-color:#fad94d; }
 
-@media (max-width:980px) { .hero { grid-template-columns:minmax(0,1fr); } .editor { max-width:600px; } }
+@media (max-width:1080px) { .hero { grid-template-columns:minmax(0,1fr); } .lab { max-width:680px; } }
 @media (max-width:760px) {
   :root { --cell:9px; }
-  .bar { justify-content:space-between; gap:4px 12px; font-size:15px; }
-  .text, .half, .also { grid-template-columns:minmax(0,1fr); }
+  .bar { gap:4px 20px; }
+  .text, .also { grid-template-columns:minmax(0,1fr); }
   .games { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .safe dl div { grid-template-columns:minmax(0,1fr); }
+  .batch { grid-template-columns:repeat(12,minmax(0,1fr)); row-gap:20px; }
 }
-@media (max-width:520px) {
-  .editor { grid-template-columns:minmax(0,1fr); }
-  .checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-  .checks button { min-height:44px; } .tools { grid-template-columns:1fr 1fr; } .tools button { min-height:44px; }
+@media (max-width:600px) {
+  .lab { padding:12px; margin-inline:-8px; } .play { grid-template-columns:minmax(0,1fr); }
+  .pics #draw { margin-left:0; } .status { min-height:52px; } .queue { height:auto; min-height:180px; } .queue div > :nth-child(n+5):not(small) { display:none; } .queue small { display:none; }
+  .batch em { font-size:11px; } .acts { grid-template-columns:1fr 1fr; } .acts button:first-child { grid-column:1/-1; } .lab .tiers button { font-size:14px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .games img { transition:none; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#tools">Skip to work</a>
+<a class="skip" href="#projects">Skip to projects</a>
 
 <div class="top">
   <nav class="wrap bar" aria-label="Sections">
-    <a href="#tools">Level tools</a><a href="#startupkid">StartupKid</a><a href="#games">Mobile games</a><a href="#contact">Contact</a>
+    <a href="#projects">Projects</a><a href="#games">Mobile games</a><a href="#contact">Contact</a>
   </nav>
   <header class="wrap hero">
     <div>
@@ -138,49 +174,70 @@ footer :focus-visible { outline-color:#fad94d; }
         <a href="https://www.linkedin.com/in/itay-klainman/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://itayklainman.itch.io/" target="_blank" rel="noopener">itch.io</a>
       </div>
-    </div>
-    <div class="editor" role="group" aria-label="A small level editor you can try">
-      <canvas id="grid" width="600" height="600" tabindex="0" role="img" aria-label="Pixel-art level. Click to paint, or use the arrow keys and Space."></canvas>
-      <div class="side">
-        <div class="status" id="status" role="status">Every check passes</div>
-        <ul class="checks" id="checks" aria-label="Colors: pick one to paint with"></ul>
-        <div class="tools"><button type="button" id="undo">Fix the level</button><button type="button" id="next">Next level</button></div>
+      <div class="how">
+        <h2>Try my level generator</h2>
+        <p>It turns any picture into a puzzle that can be won. Pull a bus from the front of a line and it collects every pixel of its color it can reach from outside. If all five spots fill up with stuck buses, you lose.</p>
+        <p>After each move, the solver searches ahead and tells you if you can still win.</p>
       </div>
-      <p class="hint">Go on, paint on it. My generator made this level for Bus Buddies, and this is a small web version of the color check in my Unity editor.</p>
+    </div>
+    <div>
+      <div class="lab" id="lab" role="group" aria-label="Level generator demo">
+        <div class="pics" role="group" aria-label="Pick a picture"><button type="button" id="draw" aria-pressed="false">Draw your own</button></div>
+        <div class="play">
+          <div><canvas id="board" width="600" height="600" role="img" aria-label="The level"></canvas><ul class="spots" id="spots" aria-hidden="true"></ul></div>
+          <div class="side">
+            <div class="status" id="status" role="status"></div>
+            <div class="queue" id="queue"></div>
+            <div class="pen"><div id="inks" role="group" aria-label="Colors"></div><button type="button" id="use">Make it a level</button><button type="button" id="clear">Clear</button></div>
+            <p class="count" id="count"></p>
+          </div>
+        </div>
+        <div class="acts"><button type="button" id="solver">Let the solver play</button><button type="button" id="undo">Undo</button><button type="button" id="again">Start over</button></div>
+        <div class="tiers" id="tiers" role="group" aria-label="Difficulty"></div>
+        <p class="made" id="made"></p>
+      </div>
     </div>
   </header>
   <div class="waves" aria-hidden="true"></div>
 </div>
 
 <main>
-<section class="work" id="tools"><div class="wrap">
-  <h2>A level editor and generators for five puzzle games</h2>
+<section class="intro" id="projects"><div class="wrap"><h2>Projects I've worked on</h2></div></section>
+
+<section class="work" id="level-tools"><div class="wrap">
+  <h3>A level editor, generator and solver for mobile puzzle games</h3>
   <p class="role">Hoppa Games, freelance Unity developer, 2025 to 2026</p>
-  <div class="film">
-    <video data-loop src="clips/level-editor.mp4" poster="img/level-editor-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Level editor demo: painting a level, validation catching a broken level, then a level that passes"></video>
-    <p>Painting in the Unity editor. When a color goes over its capacity, validation turns red and the solver reports that no path exists.</p>
-  </div>
   <div class="text">
-    <p>Setting up one puzzle in the editor used to take 15 to 20 minutes, and we had three weeks to ship. I built custom level editors that cut that time drastically, so the team could ship far more levels.</p>
-    <p>It's one editor framework, packaged for Unity and shared by five games. Each game plugs in its own cells, rules and export format, so a new game doesn't start from zero.</p>
+    <p>Building one puzzle level by hand took 1 to 2 hours, and we had three weeks to ship. I built a Unity editor and a generator that turn a picture into a finished level, so batches of them were ready by morning.</p>
+    <p>The hard part is trust. Every level is played through to a win before it counts, and simulated players try it many times to measure how hard it really is. Designers choose the difficulty and get levels they can ship.</p>
   </div>
-  <div class="half">
-    <div>
-      <h3>Levels made overnight, all solvable</h3>
-      <p>Building a level by hand took 1 to 2 hours. My generators make batches overnight, and a solver plays every level to prove it can be won.</p>
-      <p>The clip shows 108 generated Bus Buddies levels with the difficulty the solver gave each one.</p>
-    </div>
-    <div class="film">
-      <video data-loop src="clips/busbuddies-generator.mp4" poster="img/busbuddies-generator.png" controls muted loop playsinline preload="metadata" aria-label="108 generated Bus Buddies levels appearing one by one, each marked solvable"></video>
-    </div>
+  <div class="block">
+    <h4>A batch of levels, being made right now</h4>
+    <p>Your browser is generating these as you watch. The bars show how many tries a simulated player needs to win. Click a level to play it.</p>
+    <div class="batch" id="batch"></div>
+    <div class="tally"><p id="tally" role="status">Starting</p><button type="button" class="again" id="more">Make another batch</button></div>
+  </div>
+  <div class="film block">
+    <h4>The editor designers work in</h4>
+    <p>Paint a level in Unity and it's checked as you go. Here the colors stop adding up, validation turns red, and the solver reports that no path exists.</p>
+    <video style="margin-top:20px" data-loop src="clips/level-editor.mp4" poster="img/level-editor-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Level editor demo: painting a level, validation catching a broken level, then a level that passes"></video>
+  </div>
+  <div class="safe">
+    <h4>Built to grow</h4>
+    <dl>
+      <div><dt>One core, five games</dt><dd>The shared editor knows nothing about any single game. Each game plugs in its own cells, rules and export format, and code that crosses that line doesn't compile.</dd></div>
+      <div><dt>From idea to level</dt><dd>Type an idea, AI draws the picture, and the pipeline converts it to a grid, fills in the rest and checks that it can be won.</dd></div>
+      <div><dt>Tested</dt><dd>About 1,130 automated tests cover the framework, the solvers, the generators and every game's export.</dd></div>
+      <div><dt>This page's version</dt><dd>The engine was rebuilt for the browser and checked against 59 levels from the Unity one. It agreed that all 59 can be won, and ranked their difficulty almost identically.</dd></div>
+    </dl>
   </div>
 </div></section>
 
-<section class="work tint" id="startupkid"><div class="wrap">
-  <h2>StartupKid, a 3D business game for kids</h2>
-  <p class="role">Game Developer &amp; Product Lead, 2026 to present</p>
-  <div class="film">
-    <video src="clips/startupkid-sim.mp4" poster="img/startupkid-sim.jpg" controls playsinline preload="metadata" aria-label="StartupKid gameplay: the multiplayer hub, moderated names, running the shop, and the moderated guestbook"></video>
+<section class="work tint" id="kids-game"><div class="wrap">
+  <h3>A 3D multiplayer business game for kids</h3>
+  <p class="role">StartupKid, Game Developer &amp; Product Lead, 2026 to present</p>
+  <div class="film" style="margin-top:32px">
+    <video src="clips/startupkid-sim.mp4" poster="img/startupkid-sim.jpg" controls playsinline preload="metadata" aria-label="Gameplay: the multiplayer hub, moderated names, running the shop, and the moderated guestbook"></video>
     <p>56 seconds of gameplay, with music. The game is in Hebrew, so I added English captions. The other kids in the hub are test players.</p>
   </div>
   <div class="text">
@@ -188,7 +245,7 @@ footer :focus-visible { outline-color:#fad94d; }
     <p>I direct a team of AI agents in Claude Code that plan, build, review and test each change. We shipped about 64 updates in 46 days that way, and cut the first download from 12.0 to 9.45 MB while holding 60 fps.</p>
   </div>
   <div class="safe">
-    <h3>Safe for kids by design</h3>
+    <h4>Safe for kids by design</h4>
     <dl>
       <div><dt>Shop names</dt><dd>Rude words, phone numbers, emails and links are blocked, and a blocked name is never shown back.</dd></div>
       <div><dt>Guestbook</dt><dd>Notes can't carry contact details, and each one waits for the shop owner's approval. One tap reports a note to the teacher.</dd></div>
@@ -228,79 +285,321 @@ footer :focus-visible { outline-color:#fad94d; }
 </div></footer>
 
 <script>
+function makeEngine() {
+  // Rules: a pixel can be picked once it touches the outside (4-way flood). You pull the front bus of a column
+  // into one of five spots; it takes every reachable pixel of its color. All spots stuck means you lose.
+  const N = 30, NN = N * N, SLOTS = 5;
+  const rand = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  // nearest to the exit (bottom center) goes first, so results never depend on chance
+  const ORDER = Array.from({ length: NN }, (_, i) => i).sort((a, b) => {
+    const d = (i) => { const x = (i % N) - (N - 1) / 2, y = N - 1 - ((i / N) | 0) + 1; return x * x + y * y; };
+    return d(a) - d(b) || (N - 1 - ((a / N) | 0)) * N + (a % N) - ((N - 1 - ((b / N) | 0)) * N + (b % N));
+  });
+  const NEAR = Array.from({ length: NN }, (_, i) => { const x = i % N, y = (i / N) | 0, o = []; if (x) o.push(i - 1); if (x < N - 1) o.push(i + 1); if (y) o.push(i - N); if (y < N - 1) o.push(i + N); return o; });
+
+  function board(grid) {
+    const colors = Math.max(-1, ...grid) + 1, lists = Array.from({ length: colors }, () => []);
+    for (const i of ORDER) if (grid[i] >= 0) lists[grid[i]].push(i);
+    return { grid: Int8Array.from(grid), colors, lists: lists.map((l) => Int16Array.from(l)), total: lists.reduce((n, l) => n + l.length, 0) };
+  }
+  // queue: columns of { c: color, n: passengers }, front bus first
+  class State {
+    constructor(b, q, from) {
+      this.b = b; this.q = q;
+      if (from) { this.cell = from.cell.slice(); this.open = from.open.slice(); this.head = from.head.slice(); this.sc = from.sc.slice(); this.sn = from.sn.slice(); this.left = from.left; this.reach = from.reach.slice(); this.at = from.at.slice(); return; }
+      this.cell = b.grid.slice(); this.open = new Uint8Array(NN); this.head = q.map(() => 0); this.sc = Array(SLOTS).fill(-1); this.sn = Array(SLOTS).fill(0); this.left = b.total;
+      this.reach = new Int16Array(b.colors); this.at = new Int16Array(b.colors); // reachable pixels per color
+      for (let i = 0; i < NN; i++) { const x = i % N, y = (i / N) | 0; if (!x || !y || x === N - 1 || y === N - 1) this.touch(i); }
+    }
+    clone() { return new State(this.b, this.q, this); }
+    touch(start) { // open: 1 = reachable
+      const st = [start];
+      while (st.length) { const i = st.pop(); if (this.open[i]) continue; this.open[i] = 1; const c = this.cell[i]; if (c >= 0) this.reach[c]++; else for (const j of NEAR[i]) if (!this.open[j]) st.push(j); }
+    }
+    take(c) {
+      if (!this.reach[c]) return -1;
+      for (const i of this.b.lists[c]) if (this.cell[i] === c && this.open[i]) { this.cell[i] = -1; this.reach[c]--; this.left--; for (const j of NEAR[i]) if (!this.open[j]) this.touch(j); return i; }
+      return -1;
+    }
+    free() { return this.sc.indexOf(-1); }
+    can(k) { return this.head[k] < this.q[k].length; }
+    moves() { if (this.free() < 0) return []; const o = []; for (let k = 0; k < this.q.length; k++) if (this.can(k)) o.push(k); return o; }
+    pull(k, log) {
+      const s = this.free(), bus = this.q[k][this.head[k]++]; this.sc[s] = bus.c; this.sn[s] = bus.n; let got = 0, more = true;
+      while (more) { more = false; for (let a = 0; a < SLOTS; a++) { if (this.sc[a] < 0) continue; const i = this.take(this.sc[a]); if (i < 0) continue; got++; more = true; if (!--this.sn[a]) this.sc[a] = -1; if (log) log.push([a, i]); } }
+      return got;
+    }
+    won() { return !this.left && this.sc.every((c) => c < 0) && this.head.every((h, k) => h >= this.q[k].length); }
+    stuck() { return this.free() < 0 && this.sc.every((c) => !this.reach[c]); }
+    key() { let s = ''; for (let i = 0, w = 0; i < NN; i++) { w = (w << 1) | (this.cell[i] >= 0 ? 1 : 0); if (i % 15 === 14) { s += String.fromCharCode(w + 1); w = 0; } } return s + this.head.join() + '|' + this.sc.map((c, a) => c * 1000 + this.sn[a]).sort().join(); }
+  }
+
+  // depth-first search with a memory of dead ends; running out of budget is never reported as "impossible"
+  function solve(b, q, maxNodes = 40000, ms = 400, pulls = []) {
+    const t0 = Date.now(), dead = new Set(), path = []; let nodes = 0, cut = false;
+    const dfs = (s) => {
+      if (s.won()) return true; if (cut) return false;
+      if (nodes >= maxNodes || Date.now() - t0 > ms) { cut = true; return false; }
+      nodes++; const mv = s.moves(); if (!mv.length) return false; const key = s.key(); if (dead.has(key)) return false;
+      const kids = mv.map((k) => { const st = s.clone(); return { k, got: st.pull(k), st }; }).sort((x, y) => y.got - x.got);
+      for (const { k, st } of kids) { path.push(k); if (dfs(st)) return true; path.pop(); if (cut) return false; }
+      dead.add(key); return false;
+    };
+    const first = new State(b, q); for (const k of pulls) first.pull(k); const ok = dfs(first);
+    return { outcome: ok ? 'win' : cut ? 'unknown' : 'impossible', path: ok ? path.slice() : null, nodes, ms: Date.now() - t0 };
+  }
+
+  // difficulty is measured: a greedy, sometimes careless player tries the level many times
+  function winRate(b, q, runs, seed) {
+    let wins = 0; const start = new State(b, q), total = q.reduce((n, c) => n + c.length, 0);
+    for (let r = 0; r < runs; r++) {
+      const rnd = rand((seed * 1000003 + r * 7919) | 0), s = start.clone();
+      for (let m = 0; m <= total; m++) {
+        const mv = s.moves(); if (!mv.length) break; let pick;
+        if (mv.length === 1) pick = mv[0];
+        else if (rnd() < 0.1) pick = mv[int(rnd, 0, mv.length - 1)];
+        else { let best = -1e9, ties = []; for (const k of mv) { const c = s.clone(); let v = c.pull(k); if (c.stuck()) v -= 1000; if (v > best) { best = v; ties = [k]; } else if (v === best) ties.push(k); } pick = ties[int(rnd, 0, ties.length - 1)]; }
+        s.pull(pick);
+      }
+      if (s.won()) wins++;
+    }
+    return wins / runs;
+  }
+
+  // split one color's pixels into buses near the wanted size, always adding up exactly
+  function split(total, min, max, avg, r) {
+    const snap = (v, lo, hi) => { let m = Math.round(v / 5) * 5; if (m < lo) m = Math.ceil(lo / 5) * 5; if (m > hi) m = Math.floor(hi / 5) * 5; return m < lo || m > hi ? Math.min(hi, Math.max(lo, v)) : m; };
+    const pair = (t) => { let a = t >> 1; const m = Math.round(a / 5) * 5; if (t >= 10 && m >= 1 && t - m >= 1 && m <= max && t - m <= max && Math.min(m, t - m) >= Math.floor(t / 3)) a = m; a = Math.max(1, Math.min(a, max, t - 1)); return [a, t - a]; };
+    if (total <= max) return total >= 2 ? pair(total) : [total];
+    const lo = Math.ceil(total / max), hi = Math.floor(total / min);
+    if (hi < lo) { if (lo <= 2) return pair(total); return Array.from({ length: lo }, (_, i) => Math.floor(total / lo) + (i < total % lo ? 1 : 0)); }
+    const k = Math.min(hi, Math.max(lo, Math.round(total / avg))), out = []; let left = total;
+    for (let i = 0; i < k - 1; i++) { const rest = k - i - 1, a = Math.max(min, left - max * rest), z = Math.max(a, Math.min(max, left - min * rest)), t = snap(int(r, a, z), a, z); out.push(t); left -= t; }
+    out.push(left); return out;
+  }
+
+  // peel the picture from the outside in; "dig" makes the order switch colors more often
+  function arrange(b, buses, columns, dig, r) {
+    const f = (dig - 1) / 4, s = new State(b, buses.map((x) => [x])), order = [], pulls = {};
+    while (!s.won()) {
+      if (s.free() < 0 || order.length >= buses.length) return null;
+      let best = -1, score = -1e18;
+      for (let k = 0; k < buses.length; k++) {
+        if (!s.can(k)) continue; const c = buses[k].c, flow = s.reach[c]; if (!flow) continue;
+        let other = 1; for (let o = 0; o < b.colors; o++) if (o !== c && s.reach[o] > other && buses.some((x, j) => x.c === o && s.can(j))) other = s.reach[o];
+        const v = (flow - f * (pulls[c] || 0) * other) * 1000 + int(r, 0, 999); if (v > score) { score = v; best = k; }
+      }
+      if (best < 0) return null; pulls[buses[best].c] = (pulls[buses[best].c] || 0) + 1; s.pull(best); order.push(best);
+    }
+    const q = Array.from({ length: columns }, () => []); order.forEach((k, i) => q[i % columns].push(buses[k])); return q;
+  }
+  function replay(b, q, path) { const s = new State(b, q); for (const k of path) { if (s.free() < 0 || !s.can(k)) return false; s.pull(k); } return s.won(); }
+
+  // never more than three buses of one color in a row: move one, or merge two, only if the level can still be won
+  function capRuns(b, q) {
+    const over = (col) => { for (let i = 0; i < col.length;) { let j = i + 1; while (j < col.length && col[j].c === col[i].c) j++; if (j - i > 3) return [i, j - 1]; i = j; } return null; };
+    let guard = 40, moved = true, last = null;
+    while (moved && guard--) {
+      moved = false;
+      for (let c = 0; c < q.length && !moved; c++) {
+        const run = over(q[c]); if (!run) continue; const [from, to] = run, bus = q[c][to];
+        const tryIt = (make) => { const n = q.map((x) => x.slice()); make(n); const res = solve(b, n, 3000, 60); if (res.outcome === 'win') { q = n; last = res.path; moved = true; return true; } return false; };
+        for (let d = 0; d < q.length && !moved; d++) { if (d === c) continue; let t = 0; for (let i = q[d].length - 1; i >= 0 && q[d][i].c === bus.c; i--) t++; if (t < 3) tryIt((n) => { n[c].splice(to, 1); n[d].push(bus); }); }
+        for (let i = to; i > from && !moved; i--) tryIt((n) => { n[c].splice(i - 1, 2, { c: bus.c, n: q[c][i - 1].n + q[c][i].n }); });
+      }
+    }
+    return { q, path: last };
+  }
+
+  // smaller buses, fewer columns and a deeper dig all make it harder; goal is the share of tries simulated players win
+  const TIERS = [
+    { name: 'Intro', avg: 20, dev: 0.2, cols: 3, goal: 1 }, { name: 'Easy', avg: 14, dev: 0.3, cols: 3, goal: 0.75 }, { name: 'Medium', avg: 11, dev: 0.4, cols: 3, goal: 0.5 },
+    { name: 'Hard', avg: 10, dev: 0.4, cols: 3, goal: 0.3 }, { name: 'Expert', avg: 9, dev: 0.4, cols: 3, goal: 0.12 },
+  ];
+  function generate(grid, tier, seed, budget = 400) {
+    const t0 = Date.now(), b = board(grid), T = TIERS[tier], half = Math.round(T.avg * T.dev), min = Math.max(1, T.avg - half), max = T.avg + half, count = Array(b.colors).fill(0);
+    for (const c of grid) if (c >= 0) count[c]++;
+    const r = rand((seed * 7919 + tier) | 0), start = board(grid), first = new State(start, []); let best = null, cur = null, tried = 0, dropped = 0;
+    const fresh = () => { const buses = []; count.forEach((n, c) => { if (n) split(n, min, max, T.avg, r).forEach((x) => buses.push({ c, n: x })); }); return arrange(b, buses, T.cols, 1 + tier, r); };
+    // harder: bring a color that's still buried toward the front. Otherwise: swap a few at random
+    const change = (q) => {
+      const spots = q.flatMap((c, a) => c.map((_, i) => [a, i])), pick = (l) => l[int(r, 0, l.length - 1)], swap = (x, y) => { [q[x[0]][x[1]], q[y[0]][y[1]]] = [q[y[0]][y[1]], q[x[0]][x[1]]]; };
+      if (spots.length < 2) return q;
+      if (cur && cur.rate > T.goal && r() < 0.7) {
+        const deep = spots.filter(([a, i]) => i >= 1 && !first.reach[q[a][i].c]), front = spots.filter(([a, i]) => i <= 1 + q[a].length * 0.4 && first.reach[q[a][i].c]);
+        if (deep.length && front.length) { for (let k = int(r, 1, 3); k--;) swap(pick(deep), pick(front)); return q; }
+      }
+      for (let k = int(r, 1, 3); k--;) swap(pick(spots), pick(spots)); return q;
+    };
+    while (tried < 600) {
+      const spent = Date.now() - t0; if (best ? best.miss < 0.04 || (spent > budget && (tried >= 60 || spent > budget * 4)) : spent > budget * 6) break;
+      tried++; let q = cur && tier && r() < 0.93 ? change(cur.q.map((c) => c.slice())) : fresh(); if (!q) { dropped++; continue; }
+      const s = solve(b, q, 1500, 40); if (s.outcome !== 'win') { dropped++; continue; }
+      const cap = capRuns(b, q), path = cap.path || s.path; q = cap.path ? cap.q : q; if (!replay(b, q, path)) continue;
+      let rate = winRate(b, q, 20, seed + tried); if (cur && Math.abs(rate - T.goal) > cur.miss + 0.12) continue;
+      rate = winRate(b, q, 60, seed); const miss = Math.abs(rate - T.goal), one = { q, path, rate, miss };
+      if (!cur || miss <= cur.miss) cur = one; if (!best || miss < best.miss) best = one;
+    }
+    return best && { b, q: best.q, path: best.path, rate: best.rate, tier, tried, dropped, ms: Date.now() - t0 };
+  }
+  return { N, NN, SLOTS, TIERS, State, board, solve, winRate, generate, replay, rand, int };
+}
+
+const DATA = {"colors":[["Black","#1a1b23"],["Blue","#338cf2"],["Navy","#0b2e78"],["Ocean","#1448b5"],["Sky","#62b0f5"],["Brown","#a05a2a"],["Dark brown","#5c3624"],["Tan","#d4a164"],["Cocoa","#2e1812"],["Cyan","#5bc8f0"],["Gold","#ffb81c"],["Green","#4dc766"],["Dark green","#0a6b1f"],["Grass","#6bc834"],["Magenta","#e83aab"],["Orange","#fa9940"],["Orange red","#ff4a1c"],["Pink","#fa8cc7"],["Dark pink","#d43872"],["Purple","#a666e6"],["Dark purple","#4b1485"],["Red","#e64d4d"],["Turquoise","#1fcbd4"],["White","#f5f5f5"],["Yellow","#fad94d"]],"pics":[["Umbrella",".134t3.23t4lr2t2.20trv3b5t2.17tv4b8t.15tv5b9t.13tv6b10t.12tv5b11t.11tv6b12t.10tv6b12t.10tv6b12t.10tvt4vbr4b2r4bt.11t.4t3l2t2rt5.20tlt.t.25tlt.27tlt.27tlt.27trt.27trt.26tl2t.t.24trlt2lt.24tl3t.26t3.132"],["Penguin",".73t4.25tv4t.23tv6t.21tv4r2v2t3.18tv3rvrv5t.17tv3r3v4t.18tv3r3v2t2.18tv4r4vt.19tv3r5vt.18tv3r7vt.16tv4r7v2t.15tv4r8v2t.13tv5r8v2t.13tv5r8v3t.12tv5r8v3t.11tv5r10v2t.11tv5r10v3t.10tv5r10v3t.10tv4r10v4t.10tvtv2r10vtv2t.11t.tvr10vt3.14tv2r8vt.18tv2r5v2t.19tv10t.17tv5t2v5t.17t5.2t5.69"],["Pizza",".98t11.18tp11t3.15tp14t2.13tp4b3p9t.13t2p5b4p6t.11tp11b3pv2t.11tp2blbp3b3p3t3.12tp2blbp2bv3p4t.13tp2b3p2v4bp2t.14tp7bv3bp2t.14tp2b3p2b4p2t.15tpbv2bp7t.17tv4bp5t.17tpv4bpt4.18tpb2vbpbp3t.18tp6bp2t.19tp6bpt.20tpblbp3t.22tl2bp2t.22tpb2p2t.23tp4t.24tp3t.25tp2t.27t2.110"],["Watermelon",".164t2.27tv2t.25tv4t.23tv6t.22tv6t.21tv3b2v3t.19tv4b2v4t.17tv12t.15tv3bv6bv3t.14tv3bv6b2v2t.13tv4bv6bv4t.11tyv7b2v8t.9ty3v6b2v7y2t.7tl2y3v12y3l2t.7tl3y3v8y4l2t.9tl3y12l3t.11tl5y7l4t.13t2l12t2.16t3l6t3.21t6.162"],["Apple",".19a6.16a3.3a2g5na.14ag3a.ag5n2a.15ag3a2g4n4a.16ag2a2g3n4a.18ag4n5a.14a7g2n4v3a2.10a2q7gn3v7a.8aq5g3vg5q5v2a.6aq2n3q2g7q7v2a.4aq2n4q17va.4aq2n3q18v2a.2aq2n3q19v2a.2aq2n2q20v2a.2aq2n2q20v2a.2aq2n2q20v2a.2aq24v2a.2aq24v2a.2aq24v2a.2aq23v3a.2aq22v3a.4aq21v3a.4aq20v4a.5aq18v4a.6aq16v5a.8aq14v5a.10aq10v7a.12aq6v9a.14a2v11a2.17a11.10"],["Owl",".220t4.2t4.19tp4t2p4t.18tpv2pt2pv2pt.18tpv2pt2pv2pt.18tp4t2p4t.19tp2t.2tp2t.21t2.4t2.83t6.23tp6t.23tpv2pt.25tp2t.27t2.85t3.2t3.21tl3t2l3t.21t3.2t3.131"],["Pretzel",".188t6.2t6.15ty2v2y2t2y2v2y2t.13tyv2p3v4p4vyt.11tyvp7vp6vyt.10tvp8vp2vp4vt.9tyvp2vl2v2p2vl2vp3vyt.8tyvp2vl3vp3l3vp2vyt.8tyvp2l4pvp2l4p3yt.8tyvp2vl3p2v2l3vp3yt.8tyvp2vl2v2p3vl2vp2vyt.8tyvp3v2p2vp3v2p3vyt.9tyvp2vp3v2p3vp2vyt.10tyv3p3vl2vp4v2yt.11tyvp3v6p3vyt.12tyvpv2p6v2pvyt.13ty2v2p6v2y2t.15t3y2v5yt3.19t2y4t2.24t4.163"],["Cat",".99t3.6t3.17tv3t.4tv3t.16tvp2vt4vp2vt.16tv3pv4pv3t.16tvpvpvp2vpv3t.16tvp10vt.16tvp10vt.16tvp2v2p3vp3t.15tv2p10v2t.15tv2p3v2p3v2t.15tv3p3v2p3v3t.15t2v2p6v2t4.15tvpv6pvt2v2t.14tvp8vtvpvt.14tv2p6v2tvpvt.13tvp10v2pvt.13tv2p9v2pvt.12tvpvpvpv2pvpvpvpvt.12tvpvpvpv2pvpvpvpvt.12tvpvpvpv2pvpvpvpvt.12tvp2v2pv2pv2p2v2t.13tvp2vp3vp2vp2vt.14tvp2v8p2vt.15t14.98"],["Dolphin",".160t4.3t3.19tb4t3b3t2.16tb13t.16tb13t.16tb13t.14tb15t.12tb17t.10tb11j3b4t.10tb10j5b3t.9tb11jb4t3.10tb5j2b6t3.13tb4j2b7t.14tb4jb5tb2t.15tb3jbt2bt2.t2.16tb4t.2t.20tb6t.21tb7t.21tb7t.21tbt5bt.22t.5t.169"],["Turtle",".195t3.25t2l3t3.13t4.4tl2y4l2t.11tl4t.2tl3y4lylt.9tl6t2ly2l5y3lt.8tl6tly3ly4ly3lt.7tl8y2ly5ly3lt.7tl7yl3y5l4ylt.7t2l5yly2ly3l2y2lylt.9tl4y5ly2ly3lylt.10tl4y3ly8l2t2.9tl5y2ly4lyl6t.9tl17t2.11tl16t.12tl5t6l5t.11tl5t.6tl4t.11tl5t.6tl4t.12t5.8t4.185"],["Scissors",".129t2.8t2.17tr2t.6tr2t.15trp2rt.4trp2rt.15tp2rt.4trp2t.16trp2rt.2trp2rt.16trp3rt2rp3rt.17trp2rt2rp2rt.18trp3r2p3rt.19trp6rt.20trp6rt.21trpl2prt.22tr2l2r2t.19t3r2vp2vr2t3.15tr2vrv2r2v2rvr2t.13trv6r2v6rt.12tv2r2v2rt2rv2r2v2t.11trv2r2v2rt2rv2r2v2rt.10trvr3vrt.2trvr3vrt.10trv2rv2rt.2trv2rv2rt.11trv3rt.4trv3rt.12tr2vrt.6trvr2t.13t4.8t4.127"],["Lamp",".131t8.21ty8t.19ty10t.18ty10t.17ty12t.16ty12t.16ty13t.14ty14t.14ty14t.13ty16t.12ty16t.12tv16t.13t16.20tp2t.26tl2t.26tl2t.26tl2t.26tl2t.24t8.21tp8t.20tp8t.21t8.131"],["Duck",".102t4.24t2r4t2.21trv5r2t.19trvy5vr2t.15t3rvy7vrt.14tr4vy8vrt.13trv4yv2y5vrt.13trv5yvy5vrt.13trv5y7vrt.t3.10trv4y7rt3r3t.9trv4y6vrtr2v3t.10tr2vy7v5y2vrt.9trvy15vrt.9trvy15vrt.9tvy13vy2vrt.8trvy5vy7vy2vrt.9tvy5vy6vy3vt.10tvy6vy4vy3vrt.10trvy6v3y5vt.12trvy11v2rt.13trv2y7v2r2t.15tr3v5r3t2.17t4r3t4.23t3.103"],["Banana",".140t3.26tv3t.25tvlvt.25tvlvt.25tvlvt.24tvy2pvt.23tvy2pvt.22tvy3p2vt.21tvy2p3vt.20tvy3p3vt.20tvy3p3vt.19tvy3p3v2t.17t2vy4p3vt.15t3v2y4p4vt.11t4v3y5p4vt.11tv4y7p4v2t.11tvy8p5v2t.12tvp12v2t.13tv2p10vt2.15t2v2p5v3t.19t3v3t4.23t3.136"],["Teapot",".134t3.26tr3t.24trt4.23t2rtytrt.21tr2t5rt.19trty5p2rt.t2.9t2.2t.t11rtr2t2.6tr2t2rtrty7ptr2t3rt.5trvy2rt3y7pt2l4vrt.5trvyvr2ty7p2t4l2t2.6try2v2y9p2tr2vltrt.5try3vy9p2trv2ltrt.5try2vy11ptr2vlt2.6trvyvy11p2rvlvrt.6trvyvy11p2vlvrt.8trv2y11p2lvrt.10tr2vy9p2t2rt.12trvy9pvrt2.14trv10rt.17trvy6pvrt.17tr11t.18t11.129"],["Strawberry",".104t3.26tl3t.21t2.2tl3t4.17tl2t3l2t2l3t.15tl13t.16tl11t.17tvl9v2t.15tv2l9v3t.13tv3l10v3t.12tv2l3vl3v2l2v3t.12tv7l2v8t.10tv8lv9t.11tv2p2v8pv4t.11tv5pv10t.12tv5p2v2pv6t.12tv16t.13tv3pv10t.14tv3pv2pv3pv3t.15tv5pv6t.17tv10t.19tv8t.21tv6t.23t2v3t.26t3.103"],["Light bulb",".101t3.2t3.21tr3t2r3t.19trv3y2v3rt.17trv2y6v2rt.15trvy10vrt.14trvy10vrt.13trvy12vrt.12trvy12vrt.12trvy12vrt.12trvy3v2y2v2y3vrt.12trvy3vyv2yvy3vrt.13trvy2v6y2vrt.14trv2y3v2y3v2rt.15trvy3v2y3vrt.17trvy2v2y2vrt.18trvy2v2y2vrt.18trv8rt.18trvb6vrt.18trv8rt.18trv2b4v2rt.19trv6rt.20tr2vb2vr2t.21tr2v2r2t.23t2r2t2.26t2.74"],["Donut",".100t10.18t2l3v4l3t.16tl2v5lv4lt2.13tlv6l3v5lt.11tlv3lv2l3v3lv3lt.9tlv2ly2lv2lv4l2v3lt.8tlv3lv9lblv2lt.7tlv8l4v8lt.6tlv2l2v3lp4lv7lt.6tv2lblv2lpl4plv3l2v2lt.4tlv3lv3l2b4l2v2lylv2lt.4tlv7lb6lv2l2v3lt.5tv7lb6lv7lt.5tl2v6lb4lv8lt.5tlpl2v5l4v2l3v3lt.6tlp2lv10l3v2l3t.6tlp3lvl3v9lp2lt.7tlp7lv8lplt.8tlp7lv3l5p2lt.9tlp7l3p6lt.11tlp14lt.13t2lp10l2t.16tl3p4l3t2.18t10.100"],["Clock",".134t2.27t4.26t3.26t6.22t10.19t3v6t3.17t2v2p6v2t2.15t2vp2vp7vt2.14t2vp8vpvt2.13t2vpvp6vpvpvt2.12t2vp3v2p2vp4vt2.12t2vp5v2p5vt2.12t2vp5v2p5vt2.12t2vp12vt2.12t2vpvp8vpvt2.13t2vp10vt3.13t2vp2vp4vp2vt2.15t2v2p6v2t2.17t3v6t3.17t14.17t.2t6.2t.159"],["Coffee",".129a9.18a14.15a3w2d6w3a2.13a2w2d3a4d4wa2.12a2wda2g7a2dwa4.9a2wa2g9aw2a5.8a2w3a8w4aw3a2.7a2w15a2w3a2.6a2w15akaw2a2.6a2w15ak2awa2.6a2w15ak2awa2.6a2w15ak2w2a2.6a2w15akaw2a2.6a2w15a2w2a2.7a2w15aw2a3.7a2w15a5.8a2w15a4.9a2w14a2.13a2w12a3.14a2w10a3.16a13.18a10.132"],["Ladybug",".70t2.6t2.19ty2t.4ty2t.18tyl2t4yl2t.19tyly4lyt.16t2.2tyl6yt.2t2.11ty2t2yl8yt2y2t.10tl2t2l10t2lyt.10tyly2l10y2lyt.10tyl2ylv3lv4lyl2yt.11tylv12lyt.12t2v14t2.11t2v3l2v6l2v3t2.9t3v2l4v4l4v2t3.7ty2v3l4v4l4v3y2t.6tl2v4lv13l2t.5tyltv8lv9ylyt.4tylyv3l2v3lv9y3t.5t3v2l4v2lv3l3v3t3.8t2vl4v2l2v2l4vt2.10t2v2l2v3l2v3l2v2t2.9tyl2v6l2v6l2yt.8tyltv6l2v6tlyt.8tl2t3v4l2v4t3l2t.8ty2t4v3l2v3t4y2t.9t2.3t10.3t2.17t6.72"],["Seahorse",".74a4.25ax4a.23ax2p3xa.21axs4px2a.19axsx2s3p2xa.15a3xsxa2s4xa.15ax3s3x2s4xa.15axps10pxa.14axpx4sxs4x2a.15a6xs4pxa.20axs5x3a.18axs5xa4.18as7a3xa.17as7a3xa.17axs7a3.18axs7x2a.19axs7a.20a2x2s5xa.18ax2px3s3xa.18ap4x2s3xa.17axp2xpx2s3a.18axp4x2s2xa.18axp2x3s2xa.20axp5x2a.21ax5a2.23a5.73"],["Pine tree",".104a2.27a4.25a2l2a2.23a2l4a2.21a3l4a3.19a3l6a3.18a2l8a2.18a4l4a4.18a3lm4la3.17a3l8a3.15a3l10a3.14a2l12a2.14a4lml4mla4.15a2m10a2.15a3m10a3.13a3m12a3.12a2m14a2.12a2m13a3.13a16.15a5g4a4.20a2g4a2.22a2g4a2.22a8.23a6.102"],["Fox",".69a.8a.19a3.6a3.17a2pa2.4a2pa2.16a2p2a6p2a2.16a2p2a6p2a2.16a2pap6apa2.17a2p8a2.17a2p10a2.16a2p10a3.15a2x3p4x3a2.17a2x3a2x3a2.19a3x4a3.4a.14a2x3a3x2a2.a4.13a2x8a5xa2.12a2x8a3x3a.13a2px6pa3x3a.13a2p2x4p2a3px2a2.11a3p3x2p3a2p4a2.10a2papap6apap3a2.10a2p3ap8ap3a2.10a2p2a2p5ap2ap3a2.11ap2a2p5ap5a2.12a2pa2p4a2pap3a2.12a2p2ap4ap2a5.13a15.16a12.70"],["School bus",".99a12.16a2k12a2.13ak16a.11ak18a.10ak18a.9ak3c3k9c2k3a.7akckcw14ckcka.6akckcw14ckcka.6akckcw14ckcka.6akckcw14ckcka.6ak3cw14ck3a.7a2kc16ka2.9ak18a.9ak20a.8ak6c8k6a.8ak6c8k6a.8ak6c8k6a.8ak20a.8ak20a.8ak20a.8akc3k12c3ka.9ac3ka10kc3a.10akc2ka.8akc2ka.11a4.10a4.96"],["Grapes",".107a4.19a4.2ac4a.17ac4a2cn3ca.18acnc3n4ca.19acncn4ca.19a3cn4c2a.18ac2acnc5a.17act2c2tc6a.15act7ct3c2a.14act12ca.14ac2t2c2t2c2t2ca.15ac2tc2tc2tc2tc2a.14act12ca.14act12ca.14act2c2tc2tc2t2ca.15ac2t2ct2ct2c2a.16act10ca.17act2ct2ct2ca.18ac3tc2tc3a.19act6ca.20act6ca.21ac2t2c2a.23act2ca.25ac2a.27a2.74"],["Frog",".96a4.10a4.10a2y4a.8ay4a2.7ay7a.6ay7a.5ay9a6y9a.4ay24a.4ay3a4y11a3y3a.4ay3a4y10a4y3a.4ay3a4y10a4y3a.4ay4a2y12a3y3a.4ay25a.2ay26a.2ay9a2y4a2y10a2y28a2y5fy16fy5a2y5f3y12f4y4a2y5fq15f2y5a2y6q16y6a.ay7q12y7a.2ay11q4y11a.3ay24a.4ay24a.5ay22a.7a2y18a2.10ay16a.13a3y10a3.17a10.40"],["Bee",".100a3.4a3.19ax3a.2ax3a.18ax2ixa2xix2a.19a2xix2ixa2.21axi4xa.17a.3axi6xa.3a.10a2xa4xi6xa4xa2.7axi3x4i6x4i3xa.5axio3i3xi3xi2xi3o3ixa.4aio7i2x4i2o7ia.4aio8x6io7ia.4axio6ix6io6ixa.4axi2o2i5x4i5o2i2xa.5ax2io3xi8o4ix2a.7axio2i2x7i3o2ixa.9axi2xi2x6i2xi2xa.11ax3i10x3a.13a2xix8ixa2.16ai2xixixi3a.18axi8xa.19axix4ixa.20ax2ix2ix2a.21a2xi2xa2.24ax2a.27a2.74"],["Seashell",".163a4.23a3b4a3.19ab4y3b3a.17aby2by4by2ba.15ab2y2by4by2b2a.13ab3y2by4by2b3a.11aby2by3by6by2ba.10aby3by2by2by2by3ba.10ab2y2by2by2by2by2b2a.9abyby3byby2byby3byba.8aby2by2byby2byby2by2ba.9aby2by3by2b3yby2ba.10ab2y2byb2y2b2yby2b2a.11ab2y2b3y3b3yb2a.13a2byby6byb2a.16aby8ba2.17ab3y4b3a.18abyb2y2b2yba.19ab8a.21a8.161"],["Cloud",".191a6.23ad6a.21ad2j5da.19ad2j7da2.17adj8d3a2.14a2dj9djd2a.11a2d2j13da.10ad2j16da.9adj17d2a.7adj19d2a.6adj20da.6adj20da.6adj20da.6ad2j19da.7ad2j17da.9ad18a.11a18.216"],["Rocket",".74a2.27ac2a.25acs2ca.23acs4ca.21acs6ca.20acs6ca.19acs8ca.18acs2ck2cs2ca.18acsckw2kcsca.18acscw3kcsca.18acsckw2kcsca.18acs2ck2cs2ca.17ac2s8c2a.15acwcs8cwca.14acwcs3c2s3w2ca.13acw3s8w3ca.12acw3cs6cw3ca.12acw3cs2c2s2cw3ca.12acwc2ac2s2c2ac2wca.13ac2a2cks2kca2c2a.15a2.acks2kca.a2.19ack4ca.22ack4ca.23ack2ca.25ac2a.27a2.74"],["Helicopter",".186a15.14ax15a.12axa17.11axa15xa4.9ax6a3x6a2x3a.9a3xa7xa3.a2oa2.9axao3aw4axa3xavxa.8axao4aw5a7xa.8axo5w11a2xa.8a2o4aw7a2x2avxa.7axa4w8axa3xoa2.7axaw11a2.3ax2a.8axw10axa.4a2.10axaw7axa.16ax3a2x4axa2.16axa11xa.16axa10xa.17ax10a.19a10.162"],["Snail",".155a3.a3.22ai3ai3a.21aili2l2ia.a7.13ailisi2a.ai7a.13ai2si2a2ik6i2a.12ai5aik9ia.10ai3li4k4i2k3i2a.9ail4i2k3i2k2ik3ia.9ail4i2k3ik4ik2ia.9ai3l3ik2ik5ik2ia.10ail4ik2ik5ik2ia.10ail4ik2ik3i2k3ia.10ail5iki2k7ia.10ail5i2kik6ia.12ail6i9a.12ail14i2a.12ail15ia.12ai2l13i2a.12a2i14a.15a14.155"],["Fire truck",".192a14.12a4x14a.10axqx3g13xa.8axq3x3gxgx2gxgx4a.8axq6g12x2a.6axqd5qxqx8qx2a.7axqd5q14xa.5axqd6q2x5qx5qxa.4ax2qd6q2x5qx5qxa.4axq10x5qx5qxa.4axq22xa.4ax3q2dq12dq4xa.4ax2q2d4q8d4q3xa.4axq2d2g2dq8dg2d2q2xa.4ax3d2g2dx8dg2d2x3a.5a3xd3x2a6xd4xa3.9ax4a.6ax4a.13a4.8a4.187"],["Tractor",".135a10.19ao10a.15a.2ao9a.15aqa.aol4o4a.15aqa.aol4o4a.15aqa.aol4o4a.15aqa.aol4o4a.10a5lqa3o5l4a2.8al9o4l2c3l3a.7aql8o3lc7la.7aq2l7o2lc9a.7al9olc5qc5a.6alc2l8c3q5c3a.5ac6l6c3q2cq3c3a.3ac3q2c2l5c4qc3q2c3a.3ac2q4c2al3ac3q2cq3c3a.3ac2qc2qc2a2la2c3q5c3a.4ac2q4c2a.a.ac4q3c4a.4ac3q2c2a.5ac9a.6ac6a.6ac7a.8a2c2a2.8a2c3a2.11a2.12a3.127"],["Shark",".195a4.25ax2dxa.23axd3a.8a.14axd3xa.6a2xa.9a4xd4xa.5ax3a.6a3x4d5xa.4axd2xa.4a2x2d10x2a2.axd3a.4axd15x2axd3xa.3axd4cd14xd3xa.3axd8cd14a.5a2xde4d16a.7a2x2e4d5e4x2d3a.8axe6d4ex2a3xd2xa.8a2x2de2d4xa2.3axd2a.10a2d2x2d3xa.5a2xa.11axdxax2d2xa.6a.13a2xa4x2a.22a.4a2.191"]]};
 (() => {
-  const D = {"pal":{"a":"#a666e6","b":"#4dc766","c":"#fad94d","d":"#e64d4d","e":"#338cf2","f":"#fa9940","g":"#fa8cc7"},"levels":[{"name":"Turtle","tier":"Medium","rows":["..............................","..............................","..............................","..............................","..............................","..............................","...............aaa............",".............aabbbaaa.........","....aaaa....abbccccbba........","...abbbba..abbbccccbcba.......","..abbbbbbaabccbbbbbcccba......","..abbbbbbabcccbccccbcccba.....","..abbbbbbbbccbcccccbcccba.....","..abbbbbbbcbbbcccccbbbbcba....","...aabbbbbcbccbcccbbccbcba....",".....abbbbcccccbccbcccbcba....","......abbbbcccbccccccccbbaa...","......abbbbbccbccccbcbbbbbba..",".......abbbbbbbbbbbbbbbbbaa...","........abbbbbbbbbbbbbbbba....","........abbbbbaaaaaabbbbba....",".......abbbbba......abbbba....",".......abbbbba......abbbba....","........aaaaa........aaaa.....","..............................","..............................","..............................","..............................","..............................",".............................."]},{"name":"Watermelon","tier":"Easy","rows":["..............................","..............................","..............................","..............................","..............................","..............aa..............",".............adda.............","............adddda............","...........adddddda...........","...........adddddda...........","..........adddaaddda..........",".........addddaadddda.........","........adddddddddddda........",".......adddaddddddaddda.......",".......adddaddddddaadda.......","......addddaddddddadddda......",".....acdddddddaadddddddda.....","....acccddddddaadddddddcca....","...abbcccddddddddddddcccbba...","....abbbcccddddddddccccbba....",".....abbbccccccccccccbbba.....","......abbbbbcccccccbbbba......",".......aabbbbbbbbbbbbaa.......",".........aaabbbbbbaaa.........","............aaaaaa............","..............................","..............................","..............................","..............................",".............................."]},{"name":"Donut","tier":"Expert","rows":["..............................","..............................","..............................","..........aaaaaaaaaa..........","........aabbbddddbbba.........",".......abbdddddbddddbaa.......","......abddddddbbbdddddba......",".....abdddbddbbbdddbdddba.....","....abddbccbddbddddbbdddba....","....abdddbdddddddddbebddba....","...abddddddddbbbbddddddddba...","...abddbbdddbffffbdddddddba...","...addbebddbfbbbbfbdddbbddba..","..abdddbdddbbeeeebbddbcbddba..","..abdddddddbeeeeeebddbbdddba..","...adddddddbeeeeeebdddddddba..","...abbddddddbeeeebddddddddba..","...abfbbdddddbbbbddbbbdddba...","...abffbddddddddddbbbddbbba...","...abfffbdbbbdddddddddbffba...","....abfffffffbddddddddbfba....","....abfffffffbdddbbbbbffba....",".....abfffffffbbbffffffba.....","......abffffffffffffffba......",".......aabffffffffffbba.......",".........abbbffffbbbaa........","..........aaaaaaaaaa..........","..............................","..............................",".............................."]},{"name":"Light bulb","tier":"Hard","rows":["..............................","..............................","..............................","...........aaa..aaa...........","..........agggaaggga..........",".........agdddccdddga.........","........agddccccccddga........",".......agdccccccccccdga.......",".......agdccccccccccdga.......","......agdccccccccccccdga......","......agdccccccccccccdga......","......agdccccccccccccdga......","......agdcccddccddcccdga......","......agdcccdcddcdcccdga......",".......agdccddddddccdga.......",".......agddcccddcccddga.......","........agdcccddcccdga........",".........agdccddccdga.........",".........agdccddccdga.........",".........agddddddddga.........",".........agdeeeeeedga.........",".........agddddddddga.........",".........agddeeeeddga.........","..........agddddddga..........","..........aggdeedgga..........","...........aggddgga...........","............aaggaa............","..............aa..............","..............................",".............................."]}]};
-  const N = 30, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const NAMES = { a:'Purple', b:'Green', c:'Yellow', d:'Red', e:'Blue', f:'Orange', g:'Pink' };
-  const cv = document.getElementById('grid'), g = cv.getContext('2d');
-  const list = document.getElementById('checks'), status = document.getElementById('status');
-  let S = 20, li = 0, cells, need, brush, cur = { x: 14, y: 14 }, keys = false, shown = N * N, last = null;
+  const E = makeEngine(), { N, NN } = E, LET = 'abcdefghijklmnopqrstuvwxyz', $ = (id) => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const HEX = DATA.colors.map((c) => c[1]);
+  // a picture becomes { grid: color numbers, hex: their colors }
+  const compact = (cells) => { const ids = [], grid = cells.map((c) => (c < 0 ? -1 : ids.includes(c) ? ids.indexOf(c) : ids.push(c) - 1)); return { grid, hex: ids.map((i) => HEX[i]), names: ids.map((i) => DATA.colors[i][0].toLowerCase()) }; };
+  const PICS = DATA.pics.map(([name, code]) => { const cells = []; code.replace(/(\D)(\d*)/g, (_, c, n) => { for (let i = +n || 1; i--;) cells.push(c === '.' ? -1 : LET.indexOf(c)); }); return { name, ...compact(cells) }; });
+  const pic = (n) => PICS.find((p) => p.name === n);
+  const onDark = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 140; };
 
-  let line = 1;
-  function size() {
-    const dpr = devicePixelRatio || 1; S = Math.max(4, Math.round(cv.clientWidth * dpr / N)); line = Math.max(1, Math.round(S / 14));
-    cv.width = cv.height = N * S + line; if (cells) draw();
+  // the engine runs in the background, so the page never freezes
+  function helper() {
+    const run = (E, m) => (m.job === 'make' ? E.generate(m.grid, m.tier, m.seed) : E.solve(E.board(m.grid), m.q, 60000, 1500, m.pulls));
+    let w = null, id = 0; const open = {};
+    try {
+      w = new Worker(URL.createObjectURL(new Blob([makeEngine, ';const E=makeEngine(),run=', run, ';onmessage=(e)=>{const r=run(E,e.data);if(r)delete r.b;postMessage([e.data.id,r])}'].map(String), { type: 'text/javascript' })));
+      w.onmessage = ({ data: [i, r] }) => { open[i](r); delete open[i]; };
+    } catch { w = null; }
+    return (m) => (w ? new Promise((r) => { open[++id] = r; w.postMessage({ ...m, id }); }) : wait(30).then(() => run(E, m)));
   }
-  const count = (a) => a.reduce((m, c) => (c !== '.' && (m[c] = (m[c] || 0) + 1), m), {});
-  function draw() {
-    g.fillStyle = '#1b2233'; g.fillRect(0, 0, cv.width, cv.height);
-    for (let i = 0; i < N * N; i++) {
-      const c = i < shown ? cells[i] : '.';
-      g.fillStyle = c === '.' ? '#e4f1fd' : D.pal[c];
-      g.fillRect((i % N) * S + line, (i / N | 0) * S + line, S - line, S - line);
-    }
-    if (keys) { g.strokeStyle = '#0c1f3f'; g.lineWidth = 4; g.strokeRect(cur.x * S + line, cur.y * S + line, S - line, S - line); }
-  }
-  function check() {
-    const have = count(cells); let wrong = [];
-    for (const b of list.querySelectorAll('button')) {
-      const c = b.dataset.c, ok = (have[c] || 0) === need[c];
-      b.classList.toggle('off', !ok); b.querySelector('.n').textContent = (have[c] || 0) + ' / ' + need[c];
-      if (!ok) wrong.push(NAMES[c].toLowerCase());
-    }
-    status.className = 'status' + (wrong.length ? ' bad' : '');
-    const t = wrong.length ? 'Level is broken: check ' + wrong.join(', ') : 'Every check passes';
-    if (status.textContent !== t) status.textContent = t;
-  }
-  function pick(c) { brush = c; list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === c)); }
-  function load(i) {
-    li = i; cells = [...D.levels[li].rows.join('')]; need = count(cells); list.textContent = '';
-    Object.keys(need).sort((a, b) => need[b] - need[a]).forEach((c) => {
-      const el = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.dataset.c = c; b.innerHTML = '<i style="background:' + D.pal[c] + '"></i>' + NAMES[c] + '<span class="n"></span>';
-      b.onclick = () => pick(c); el.append(b); list.append(el);
+  const ask = helper();
+
+  function drawPic(cv, p, size) { const d = Math.max(1, Math.round((size * (devicePixelRatio || 1)) / N)), g = cv.getContext('2d'); cv.width = cv.height = d * N; p.grid.forEach((c, i) => { if (c >= 0) { g.fillStyle = p.hex[c]; g.fillRect((i % N) * d, ((i / N) | 0) * d, d, d); } }); }
+
+  /* ---------- the board ---------- */
+  const cv = $('board'), g = cv.getContext('2d'); let S = 12, line = 1, view = [], hex = [], pen = null;
+  function paintCell(i) { const c = view[i]; g.fillStyle = c >= 0 ? hex[c] : '#e4f1fd'; g.fillRect((i % N) * S + line, ((i / N) | 0) * S + line, S - line, S - line); }
+  function paintAll() { g.fillStyle = '#b9d3ec'; g.fillRect(0, 0, cv.width, cv.height); for (let i = 0; i < NN; i++) paintCell(i); if (pen) { g.strokeStyle = '#0c1f3f'; g.lineWidth = line * 3; g.strokeRect(pen.x * S, pen.y * S, S * 2, S * 2); } }
+  function size() { const d = devicePixelRatio || 1; S = Math.max(4, Math.round((cv.clientWidth * d) / N)); line = Math.max(1, Math.round(S / 14)); cv.width = cv.height = N * S + line; paintAll(); }
+
+  /* ---------- one level ---------- */
+  let L = null, st = null, pulls = [], rest = null, token = 0, busy = Promise.resolve(), auto = !still, tier = 2, seed = (Math.random() * 1e6) | 0, playing = false, drawing = false, making = false, shownSpots = [];
+  const say = (text, kind = '') => { const s = $('status'); if (s.textContent !== text) s.textContent = text; s.className = 'status ' + kind; };
+  const busHTML = (c, n) => `<span class="bus${onDark(hex[c]) ? ' dark' : ''}" style="--c:${hex[c]}">${n}</span>`;
+
+  function drawSpots() { $('spots').innerHTML = shownSpots.map((s) => `<li>${s ? busHTML(s.c, s.n) : ''}</li>`).join(''); }
+  function drawQueue() {
+    const q = $('queue'), focus = document.activeElement?.dataset?.k; q.textContent = '';
+    L.q.forEach((col, k) => {
+      const d = document.createElement('div'), h = st.head[k];
+      col.slice(h, h + 6).forEach((bus, i) => {
+        if (i) return d.insertAdjacentHTML('beforeend', busHTML(bus.c, bus.n));
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = busHTML(bus.c, bus.n); b.setAttribute('aria-label', `Pull the ${L.names[bus.c]} bus, room for ${bus.n}`); b.onclick = () => pullByHand(k); d.append(b);
+        if (focus === String(k)) queueMicrotask(() => b.focus({ preventScroll: true }));
+      });
+      if (col.length - h > 6) d.insertAdjacentHTML('beforeend', `<small>+${col.length - h - 6} more</small>`);
+      q.append(d);
     });
-    pick(need.c ? 'c' : Object.keys(need)[0]); check();
-    if (still) { shown = N * N; return draw(); }
-    const t0 = performance.now();
-    (function step(t) { shown = Math.min(N * N, Math.max(0, (t - t0) / 700 * N * N | 0)); draw(); if (shown < N * N && li === i) requestAnimationFrame(step); })(t0);
   }
-  function paint(x, y) {
-    if (x < 0 || y < 0 || x >= N || y >= N) return;
-    shown = N * N; const i = y * N + x; if (cells[i] === brush) return draw();
-    cells[i] = brush; draw(); check();
+  const spotsNow = () => st.sc.map((c, i) => (c < 0 ? null : { c, n: st.sn[i] }));
+  function buttons() {
+    $('solver').textContent = playing ? 'Pause' : 'Let the solver play'; $('undo').disabled = $('again').disabled = !pulls.length || drawing; $('solver').disabled = drawing || !L;
+    $('count').textContent = L && !drawing ? `${pulls.length} of ${L.q.reduce((n, c) => n + c.length, 0)} buses` : '';
   }
-  const at = (e) => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * N), Math.floor((e.clientY - r.top) / r.height * N)]; };
-  cv.addEventListener('pointerdown', (e) => { if (e.button) return; keys = false; last = at(e); paint(...last); });
-  cv.addEventListener('pointermove', (e) => {
-    if (!last || !(e.buttons & 1)) return; const p = at(e), n = Math.max(Math.abs(p[0] - last[0]), Math.abs(p[1] - last[1]), 1);
-    for (let k = 1; k <= n; k++) paint(Math.round(last[0] + (p[0] - last[0]) * k / n), Math.round(last[1] + (p[1] - last[1]) * k / n));
-    last = p;
-  });
-  addEventListener('pointerup', () => (last = null)); addEventListener('pointercancel', () => (last = null));
-  cv.addEventListener('keydown', (e) => {
-    const d = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
-    if (d) { cur.x = Math.min(N - 1, Math.max(0, cur.x + d[0])); cur.y = Math.min(N - 1, Math.max(0, cur.y + d[1])); }
-    else if (e.key === ' ') paint(cur.x, cur.y); else return;
-    keys = true; e.preventDefault(); draw();
-  });
-  cv.addEventListener('blur', () => { keys = false; draw(); });
-  document.getElementById('undo').onclick = () => { cells = [...D.levels[li].rows.join('')]; shown = N * N; draw(); check(); };
-  document.getElementById('next').onclick = () => load((li + 1) % D.levels.length);
-  size(); addEventListener('resize', size);
-  load(0);
+  function reset(to = []) { pulls = to; st = new E.State(L.b, L.q); for (const k of to) st.pull(k); view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); drawQueue(); buttons(); }
 
-  // the two silent loops play while they're on screen; pausing one yourself keeps it paused
+  // move one bus, then let its passengers collect their pixels
+  function pull(k, quick) {
+    const log = [], at = st.free(), bus = L.q[k][st.head[k]]; st.pull(k, log); pulls.push(k); shownSpots[at] = { ...bus }; drawQueue(); drawSpots(); buttons();
+    busy = new Promise((done) => {
+      const finish = () => { view = Array.from(st.cell); shownSpots = spotsNow(); paintAll(); drawSpots(); done(); };
+      if (still) return finish(); const t0 = performance.now(), dur = Math.min(quick ? 420 : 650, 90 + log.length * 13); let i = 0;
+      const step = (t) => {
+        const upto = Math.ceil(Math.min(1, (t - t0) / dur) * log.length); let changed = false;
+        for (; i < upto; i++) { const [a, cell] = log[i]; view[cell] = -1; paintCell(cell); changed = true; const s = shownSpots[a]; if (s && !--s.n) shownSpots[a] = null; }
+        if (changed) drawSpots(); if (t - t0 < dur) requestAnimationFrame(step); else finish();
+      }; requestAnimationFrame(step);
+    });
+    return busy;
+  }
+  let seen = true; if ('IntersectionObserver' in window) new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe(cv);
+  async function solverPlays(path) {
+    const me = ++token; playing = true; buttons(); say('The solver is playing', 'go');
+    for (const k of path) { while (auto && (!seen || document.hidden)) { await wait(300); if (me !== token) return; } if (me !== token) return; await pull(k, auto); if (me !== token) return; await wait(still ? 0 : 130); }
+    if (me !== token) return; playing = false; buttons(); say('Won. Every pixel collected', 'good');
+    if (auto) { await wait(1900); if (me === token && auto) { idx = (idx + 1) % CHIPS.length; tier = (tier + 1) % 5; tiers(); make(pic(CHIPS[idx]), true); } }
+  }
+  async function judge() {
+    const me = ++token, n = pulls.length; rest = null; buttons();
+    if (st.won()) return say(`You won, in ${n} moves`, 'good');
+    say('Checking your move', 'go'); const r = await ask({ job: 'solve', grid: L.grid, q: L.q, pulls: pulls.slice() }); if (me !== token) return;
+    const looked = r.nodes.toLocaleString('en-US') + (r.nodes === 1 ? ' position' : ' positions');
+    if (r.outcome === 'win') { rest = r.path; say('You can still win from here', 'good'); }
+    else if (r.outcome === 'impossible') say(st.free() < 0 ? 'Stuck: all five spots are taken' : `That move lost it. The solver checked ${looked}, none can win`, 'bad');
+    else say(`Not sure: the solver stopped after ${looked}`, 'go');
+  }
+  async function pullByHand(k) { if (making) return; auto = false; token++; playing = false; await busy; if (drawing || !st.can(k) || st.free() < 0) return buttons(); await pull(k); judge(); }
+
+  let last = null;
+  async function make(p, thenPlay, ready) {
+    last = p;
+    const me = ++token; playing = false; leaveDrawing(); await busy; if (me !== token) return; making = true; pulls = []; L = null; $('queue').textContent = ''; shownSpots = Array(5).fill(null); drawSpots(); hex = p.hex; view = p.grid.slice(); paintAll(); say('Building a level', 'go'); buttons();
+    document.querySelectorAll('.pics button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.n === p.name));
+    const r = ready || (await ask({ job: 'make', grid: p.grid, tier, seed: ++seed })); if (me !== token) return; making = false;
+    if (!r) { L = null; $('queue').textContent = ''; buttons(); return say('No winnable level found. Try another difficulty', 'bad'); }
+    L = { ...r, b: E.board(p.grid), grid: p.grid, names: p.names, pic: p }; rest = r.path; reset(); const pct = Math.round(r.rate * 100);
+    $('made').textContent = `${r.tried > 1 ? `Tried ${r.tried} versions` : 'Built'} in ${(r.ms / 1000).toFixed(2)} seconds${r.tried > 1 ? ' and kept this one' : ''}. Simulated players win it ${pct}% of the time.`;
+    say(p.mine ? 'Your drawing is now a level. Pull a bus' : 'Pull a bus from the front', 'go'); if (thenPlay) { await wait(900); if (me === token) solverPlays(r.path); }
+  }
+
+  /* ---------- draw your own ---------- */
+  const INK = ['Purple', 'Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Black', 'White'].map((n) => DATA.colors.findIndex((c) => c[0] === n)); let art = [], ink = 1, down = null;
+  function leaveDrawing() { drawing = false; pen = null; $('lab').classList.remove('drawing'); cv.tabIndex = -1; cv.setAttribute('aria-label', 'The level'); }
+  function startDrawing() {
+    auto = false; token++; playing = making = false; L = null; busy.then(() => {
+      drawing = true; art = Array(NN).fill(-1); hex = HEX; view = art; paintAll(); $('lab').classList.add('drawing'); shownSpots = Array(5).fill(null); drawSpots(); cv.tabIndex = 0; cv.setAttribute('aria-label', 'Drawing board. Draw with the mouse or finger, or use the arrow keys and Space');
+      document.querySelectorAll('.pics button').forEach((b) => b.setAttribute('aria-pressed', b.id === 'draw')); say('Draw something on the board', 'go'); $('made').textContent = 'Any drawing works. The generator turns it into a level that can be won.'; buttons();
+    });
+  }
+  function dab(x, y) { for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) if (x + a >= 0 && y + b >= 0 && x + a < N && y + b < N) { const i = (y + b) * N + x + a; art[i] = ink < 0 ? -1 : INK[ink]; paintCell(i); } }
+  const at = (e) => { const r = cv.getBoundingClientRect(); return [Math.floor(((e.clientX - r.left) / r.width) * N - 0.5), Math.floor(((e.clientY - r.top) / r.height) * N - 0.5)]; };
+  cv.addEventListener('pointerdown', (e) => { if (!drawing || e.button) return; pen = null; paintAll(); cv.setPointerCapture(e.pointerId); down = at(e); dab(...down); });
+  cv.addEventListener('pointermove', (e) => { if (!down) return; const p = at(e), n = Math.max(Math.abs(p[0] - down[0]), Math.abs(p[1] - down[1]), 1); for (let k = 1; k <= n; k++) dab(Math.round(down[0] + ((p[0] - down[0]) * k) / n), Math.round(down[1] + ((p[1] - down[1]) * k) / n)); down = p; });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => (down = null));
+  cv.addEventListener('keydown', (e) => { if (!drawing) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; pen ??= { x: 14, y: 14 }; if (d) { pen.x = Math.min(N - 2, Math.max(0, pen.x + d[0])); pen.y = Math.min(N - 2, Math.max(0, pen.y + d[1])); } else if (e.key === ' ') dab(pen.x, pen.y); else return; e.preventDefault(); paintAll(); });
+  [...INK, -1].forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; if (c < 0) b.textContent = 'Erase'; else { b.style.background = HEX[c]; b.setAttribute('aria-label', DATA.colors[c][0]); } const v = c < 0 ? -1 : i; b.setAttribute('aria-pressed', v === ink); b.onclick = () => { ink = v; [...$('inks').children].forEach((x) => x.setAttribute('aria-pressed', x === b)); }; $('inks').append(b); });
+  $('clear').onclick = startDrawing;
+  $('use').onclick = () => { if (art.filter((c) => c >= 0).length < 24) return say('Draw a bit more first', 'bad'); make({ name: 'mine', mine: 1, ...compact(art) }); };
+
+  /* ---------- controls ---------- */
+  const CHIPS = ['Fox', 'Rocket', 'Turtle', 'Tractor', 'Shark', 'Donut', 'School bus']; let idx = 0;
+  CHIPS.forEach((n) => { const b = document.createElement('button'), c = document.createElement('canvas'); b.type = 'button'; b.dataset.n = n; b.setAttribute('aria-label', n); drawPic(c, pic(n), 38); b.append(c); b.onclick = () => { auto = false; idx = CHIPS.indexOf(n); make(pic(n)); }; $('draw').before(b); });
+  $('draw').onclick = startDrawing;
+  const tiers = () => [...$('tiers').children].forEach((b, i) => b.setAttribute('aria-pressed', i === tier));
+  E.TIERS.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.name; b.onclick = () => { auto = false; tier = i; tiers(); if (!drawing) make(last || pic(CHIPS[idx])); }; $('tiers').append(b); }); tiers();
+  $('solver').onclick = async () => {
+    if (playing) { auto = false; token++; playing = false; await busy; rest = L.path.slice(pulls.length); if (!E.replay(L.b, L.q, [...pulls, ...rest])) rest = null; buttons(); return say('Your turn. Pull a bus', 'go'); }
+    auto = false; await busy; if (st.won() || !rest) { reset(); rest = L.path; } solverPlays(rest.slice());
+  };
+  $('undo').onclick = async () => { auto = false; token++; playing = false; await busy; reset(pulls.slice(0, -1)); if (pulls.length) judge(); else { rest = L.path; say('Pull a bus from the front', 'go'); } };
+  $('again').onclick = async () => { auto = false; token++; playing = false; await busy; reset(); rest = L.path; say('Pull a bus from the front', 'go'); };
+
+  addEventListener('resize', size); shownSpots = Array(5).fill(null); view = pic('Fox').grid.slice(); hex = pic('Fox').hex; size(); drawSpots(); make(pic('Fox'), auto);
+
+  /* ---------- a batch, made live ---------- */
+  const BATCH = ['Fox', 'Turtle', 'Rocket', 'Donut', 'Bee', 'Tractor', 'Coffee', 'Grapes', 'Shark', 'Duck', 'Pizza', 'Frog', 'Snail', 'Fire truck', 'Strawberry', 'Helicopter', 'Teapot', 'Seahorse', 'Pine tree', 'Light bulb', 'School bus', 'Watermelon', 'Seashell', 'Ladybug'];
+  const box = $('batch'); let askBatch = null, run = 0;
+  async function batch() {
+    const me = ++run, made = []; askBatch ??= helper(); $('more').disabled = true; box.innerHTML = '<i></i>'.repeat(BATCH.length); let ms = 0, tried = 0;
+    const names = BATCH.map((n) => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    for (let i = 0; i < names.length; i++) {
+      const p = pic(names[i]), t = Math.floor((i * 5) / names.length), r = await askBatch({ job: 'make', grid: p.grid, tier: t, seed: ++seed }); if (me !== run) return; if (!r) continue;
+      ms += r.ms; tried += r.tried; const tries = Math.min(12, 1 / Math.max(r.rate, 0.01)), b = document.createElement('button'), c = document.createElement('canvas');
+      b.type = 'button'; b.innerHTML = `<em>${tries.toFixed(1)}</em><span style="height:${(tries / 12) * 150 + 3}px"></span>`; drawPic(c, p, 36); b.append(c); b.setAttribute('aria-label', `${p.name}: ${tries.toFixed(1)} tries to win. Open it in the demo`); b.title = `${p.name}: open it in the demo`;
+      b.onclick = () => { auto = false; tier = t; tiers(); make(p, false, r); $('lab').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); };
+      made.push([tries, b]); box.children[made.length - 1].replaceWith(b); $('tally').textContent = `${made.length} levels made in ${(ms / 1000).toFixed(1)} seconds, all winnable. ${tried} versions tried.`;
+    }
+    await wait(500); if (me !== run) return; made.sort((a, b) => a[0] - b[0]).forEach((m) => box.append(m[1])); box.querySelectorAll('i').forEach((x) => x.remove()); $('tally').textContent += ' Sorted from easy to hard.'; $('more').disabled = false;
+  }
+  $('more').onclick = batch;
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); batch(); } }, { threshold: 0.4 }); io.observe(box); } else batch();
+
+  // the silent loop plays while it's on screen; pausing one yourself keeps it paused
   if (!still && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
       if (on) { if (!v.dataset.off) v.play().catch(() => {}); } else if (!v.paused) { v.dataset.auto = 1; v.pause(); }
