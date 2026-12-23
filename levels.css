@@ -3,7 +3,7 @@
 body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .levels [data-lv]:not(.lv-on),.levels .torn,.levels nav.quick,.levels .skip{display:none!important}
 .levels #kids-game .cap,.levels #games .past,.levels #match3 .fine{display:none}
-.levels .lv-fold:not(.open){display:none}
+.levels .lv-fold:not(.open),.levels #generator .behind h4{display:none}
 .levels .lv-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:700 15px Outfit,sans-serif}
 .lv-more svg{transition:transform .2s}.lv-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 
@@ -62,7 +62,7 @@ body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:cal
 /* level 1 on a phone: tighter, so the piñata peeks in */
 .levels #scene .bar nav{display:none}
 .levels .hi{padding-top:84px}
-.levels .hi .go a[href="#projects"]{display:none}
+.levels .hi .go a[href="#generator"]{display:none}
 .levels #scene{min-height:1040px}
 .levels #hang{height:420px;bottom:110px}
 .levels #say{bottom:538px}

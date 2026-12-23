@@ -15,11 +15,11 @@
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
 
-  const LV = [['scene', 'Start'], ['generator', 'Level generator'], ['projects', 'Level tools in Unity'], ['voxels', 'Text to 3D level'], ['kids-game', '3D game for kids'], ['games', 'Studio games'], ['match3', 'Match-3'], ['teaching', 'Teaching'], ['contact', "Let's talk"]]
+  const LV = [['scene', 'Start'], ['generator', 'Level generator'], ['voxels', 'Text to 3D level'], ['kids-game', '3D game for kids'], ['games', 'Studio games'], ['match3', 'Match-3'], ['teaching', 'Teaching'], ['contact', "Let's talk"]]
     .map(([id, name]) => ({ id, name, el: document.getElementById(id) })).filter((l) => l.el);
   const ICON = { // simple line icons, one per level
     scene: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', generator: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>',
-    projects: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>', voxels: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+    voxels: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
     'kids-game': '<path d="M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5"/>', games: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M18 13.5h.01"/>',
     teaching: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>', match3: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/>',
     contact: '<path d="M4 5h16v11H9l-5 4z"/>',
@@ -71,7 +71,7 @@
   Element.prototype.scrollIntoView = function (o) { if (on) { const i = of(this); if (i >= 0 && i !== cur) go(i, { keep: true }); } return into.call(this, o); };
 
   /* longer extras fold away behind a button on phones */
-  for (const [sel, label] of [['#generator .how ol', 'How to play'], ['#projects .block', 'Watch it make a batch of levels'], ['#match3 .duo ul', 'What I did there']]) {
+  for (const [sel, label] of [['#generator .how ol:not(.steps)', 'How to play'], ['#generator .behind .pair', 'Behind the scenes: the Unity editor'], ['#match3 .duo ul', 'What I did there']]) {
     const el = $(sel); if (!el) continue; el.classList.add('lv-fold');
     const b = make('button', 'lv-more', `<span>${label}</span>${svg('<path d="M6 9l6 6 6-6"/>', 3)}`); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.onclick = () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open); if (open) dispatchEvent(new Event('resize')); }; el.before(b);
