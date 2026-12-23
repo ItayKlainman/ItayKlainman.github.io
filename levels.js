@@ -6,11 +6,12 @@
   const FINGER = svg('<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/>', 2.2);
 
   /* "Try me" on every demo; it goes away once you've tried it */
-  // [where the tag goes, what it says, the demo that dismisses it]. Most sit just above their demo; the piñata's sits on it
-  const TRY = [['#hang', 'Smash the piñata', '#hang', 'in'], ['#lab .play', 'Tap a bus', '#lab'], ['#toyroom', 'Tap it to break it', '#toyroom'], ['#shelf', 'Give the customer a toy', '#shelf'], ['#games .games', 'Tap a game to play it', '#games .games'], ['#teaching .book', matchMedia('(pointer:coarse)').matches ? 'Tap Draw, then scribble' : 'Scribble on it', '#teaching .book'], ['#gems', 'Swap two pieces', '#gems'], ['#purr', 'Tap the owl', '#contact']];
+  // [where the tag goes, what it says, the demo that dismisses it, 'in']. Most sit just above their demo; 'in' puts it on top of a 3D view,
+  // so it never becomes an extra item in a grid layout
+  const TRY = [['#hang', 'Smash the piñata', '#hang', 'in'], ['#lab .play', 'Tap a bus', '#lab'], ['#toyroom', 'Tap it to break it', '#toyroom', 'in'], ['#shelf', 'Give the customer a toy', '#shelf'], ['#games .games', 'Tap a game to play it', '#games .games'], ['#teaching .book', matchMedia('(pointer:coarse)').matches ? 'Tap Draw, then scribble' : 'Scribble on it', '#teaching .book'], ['#gems', 'Swap two pieces', '#gems'], ['#purr', 'Tap the owl', '#contact']];
   for (const [sel, say, demo, inside] of TRY) {
     const el = $(sel), d = $(demo); if (!el || !d) continue;
-    const t = document.createElement('span'); t.className = 'tryme'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `${FINGER}Try me: ${say}`; inside ? el.append(t) : el.before(t);
+    const t = document.createElement('span'); t.className = 'tryme'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `${FINGER}Try me: ${say}`; if (inside) { t.classList.add('in'); el.append(t); } else el.before(t);
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
 

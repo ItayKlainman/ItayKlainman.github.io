@@ -46,7 +46,7 @@ body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:cal
 /* "Try me" tags on every demo (phones and desktop) */
 .tryme{position:relative;z-index:6;display:flex;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;align-items:center;gap:7px;margin:8px 0 16px 4px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--pink);color:#fff;font:700 15px Outfit,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);animation:tryglow 1.5s ease-in-out infinite;transition:opacity .4s,transform .4s}
 .tryme::after{content:"";position:absolute;left:24px;top:calc(100% + 5px);border:8px solid transparent;border-top-color:var(--ink)}
-#hang>.tryme{position:absolute;left:50%;top:14px;margin:0;translate:-50% 0}
+.tryme.in{position:absolute;left:50%;top:14px;margin:0;translate:-50% 0}
 .tryme svg{width:20px;height:20px;animation:trytap .9s ease-in-out infinite}
 .tryme.done{opacity:0;transform:translateY(-8px) scale(.9)}
 @keyframes tryglow{50%{box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink),0 0 22px 6px rgba(255,79,147,.55)}}
