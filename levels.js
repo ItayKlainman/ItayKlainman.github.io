@@ -14,6 +14,13 @@
     const t = document.createElement('span'); t.className = 'tryme'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `${FINGER}Try me: ${say}`; if (inside) { t.classList.add('in'); el.append(t); } else el.before(t);
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
+  // the piñata's tag waits, so "Press Play" is the first thing you read: it shows after your first run, or after a while
+  const pt = document.querySelector('#hang>.tryme');
+  if (pt && !matchMedia('(max-width: 760px)').matches) {
+    pt.classList.add('later'); const show = () => { pt.classList.remove('later'); mo.disconnect(); };
+    const mo = new MutationObserver(() => { if (!document.body.classList.contains('playing') && !document.body.classList.contains('calling')) show(); });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); setTimeout(show, 14000);
+  }
 
   const LV = [['scene', 'Start'], ['generator', 'Level generator'], ['voxels', 'Text to 3D level'], ['kids-game', '3D game for kids'], ['games', 'Studio games'], ['match3', 'Match-3'], ['teaching', 'Teaching'], ['contact', "Let's talk"]]
     .map(([id, name]) => ({ id, name, el: document.getElementById(id) })).filter((l) => l.el);
@@ -77,13 +84,44 @@
     b.onclick = () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open); if (open) dispatchEvent(new Event('resize')); }; el.before(b);
   }
 
-  /* level 1 on a phone: the drag blocks sit in a labelled tray, and Play stays in reach */
-  const scene = document.getElementById('scene'), blocks = [...document.querySelectorAll('.toyblock')], saved = blocks.map((b) => b.style.cssText);
-  const tray = make('div', 'lv-tray', '<b>Level editor</b><span>Drag a block anywhere, then press Play</span>'); tray.setAttribute('aria-hidden', 'true');
+  /* level 1: the platforms start in a "Level editor" tray (under the buttons on desktop, at the bottom on a phone), and Play stays in reach */
+  const scene = document.getElementById('scene'), blocks = [...document.querySelectorAll('.toyblock')], deskTray = document.querySelector('.hi .tray');
+  const tray = make('div', 'lv-tray', '<b>Level editor</b><span>1. Place the platforms. 2. Press Play.</span>'); tray.setAttribute('aria-hidden', 'true');
   const fab = make('button', 'lv-play', `${svg('<path d="M7 4v16l13-8z"/>', 2.4)}<span>Play</span>`); fab.type = 'button';
   fab.onclick = () => document.getElementById('play')?.click();
-  const shelve = () => { if (!on || !tray.isConnected) return; const s = scene.getBoundingClientRect(), t = tray.getBoundingClientRect(); blocks.forEach((b, i) => { b.style.left = `${t.left - s.left + 10 + i * (b.offsetWidth + 8)}px`; b.style.top = `${t.top - s.top + 44}px`; }); };
-  addEventListener('resize', () => requestAnimationFrame(shelve));
+  const shelve = () => {
+    const box = on ? tray : deskTray; if (!box?.isConnected || document.body.classList.contains('playing')) return;
+    const s = scene.getBoundingClientRect(), t = box.getBoundingClientRect(), y = box.querySelector('span').getBoundingClientRect().bottom + (on ? 6 : 12);
+    blocks.forEach((b, i) => { b.style.left = `${t.left - s.left + (on ? 10 : 12) + i * (b.offsetWidth + (on ? 8 : 10))}px`; b.style.top = `${y - s.top}px`; }); path();
+  };
+  addEventListener('resize', () => requestAnimationFrame(shelve)); document.fonts?.ready.then(() => requestAnimationFrame(shelve));
+
+  /* a faint dotted jump path: from the Press Play character, over the platforms, to the CV door. It follows the platforms as you drag */
+  const NS = 'http://www.w3.org/2000/svg', jp = document.createElementNS(NS, 'svg'); jp.setAttribute('class', 'jpath'); jp.setAttribute('aria-hidden', 'true'); jp.innerHTML = '<path/><circle r="6"/>';
+  document.getElementById('hang')?.before(jp);
+  const mid = (e, top) => { const r = e.getBoundingClientRect(), s = scene.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2, y: (top ? r.top : r.bottom) - s.top }; };
+  function path() {
+    const hint = document.querySelector('#hint .guide'), door = document.getElementById('door'); if (!hint || !door || !hint.getClientRects().length) return;
+    const a = mid(hint, false), z = mid(door, true), pts = blocks.map((b) => mid(b, true)); z.y += 6;
+    // the shortest order through the three platforms
+    const perms = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => perms([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
+    const len = (o) => [a, ...o, z].reduce((n, q, i, all) => (i ? n + Math.hypot(q.x - all[i - 1].x, q.y - all[i - 1].y) : 0), 0);
+    const best = perms(pts).sort((p, q) => len(p) - len(q))[0], all = [a, ...best, z];
+    // the first hop drops down the right side, behind the piñata, so the path never crosses the text; the rest are jumps
+    let d = `M${a.x} ${a.y} Q${a.x} ${all[1].y} ${all[1].x} ${all[1].y - 4}`; for (let i = 2; i < all.length; i++) { const p = all[i - 1], q = all[i], top = Math.min(p.y, q.y) - 40 - Math.abs(q.x - p.x) * 0.1; d += ` Q${(p.x + q.x) / 2} ${top} ${q.x} ${q.y}`; }
+    jp.querySelector('path').setAttribute('d', d); const c = jp.querySelector('circle'); c.setAttribute('cx', z.x); c.setAttribute('cy', z.y);
+  }
+  let pf = 0; document.addEventListener('pointermove', () => { if (!pf && document.body.classList.contains('calling')) pf = requestAnimationFrame(() => { pf = 0; path(); }); }, { passive: true });
+
+  /* the first platform you place: the character cheers and points at Play */
+  let cheered = false;
+  window.placed = () => {
+    path(); if (cheered) return; cheered = true; const h = document.getElementById('hint'), say = h?.querySelector('.say'), g = h?.querySelector('.guide');
+    document.getElementById('say').textContent = 'Nice level! Now press Play'; if (!say) return; sfx('yum');
+    say.innerHTML = `Nice level! Now press Play${innerWidth > 860 && !on ? svg('<path d="M12 19V5M6 11l6-6 6 6"/>', 3) : ''}`;
+    say.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+    g?.animate([{ transform: 'none' }, { transform: 'translateY(-34px) rotate(-12deg)' }, { transform: 'none' }, { transform: 'translateY(-22px) rotate(10deg)' }, { transform: 'none' }], { duration: 900, easing: 'ease-out' });
+  };
   if ('IntersectionObserver' in window && document.getElementById('play')) new IntersectionObserver((e) => fab.classList.toggle('show', !e[0].isIntersecting)).observe(document.getElementById('play'));
 
   /* the 3D ideas scroll sideways on a phone: show that once */
@@ -100,9 +138,9 @@
       const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       go(t ? Math.max(0, of(t)) : 0, { quiet: true });
     } else {
-      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); top.remove(); nav.remove(); sheet.remove(); fab.remove(); tray.remove(); blocks.forEach((b, i) => (b.style.cssText = saved[i])); LV.forEach((l) => l.el.classList.remove('lv-on'));
+      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); top.remove(); nav.remove(); sheet.remove(); fab.remove(); tray.remove(); LV.forEach((l) => l.el.classList.remove('lv-on')); requestAnimationFrame(shelve);
     }
   }
-  const mq = matchMedia('(max-width: 760px)'); set(mq.matches); mq.addEventListener?.('change', (e) => set(e.matches));
+  const mq = matchMedia('(max-width: 760px)'); set(mq.matches); if (!on) requestAnimationFrame(shelve); mq.addEventListener?.('change', (e) => set(e.matches));
   window.levels = { go: (i) => on && go(i), get on() { return on; } };
 })();

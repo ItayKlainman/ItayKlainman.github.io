@@ -47,6 +47,7 @@ body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:cal
 .tryme{position:relative;z-index:6;display:flex;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;align-items:center;gap:7px;margin:8px 0 16px 4px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--pink);color:#fff;font:700 15px Outfit,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);animation:tryglow 1.5s ease-in-out infinite;transition:opacity .4s,transform .4s}
 .tryme::after{content:"";position:absolute;left:24px;top:calc(100% + 5px);border:8px solid transparent;border-top-color:var(--ink)}
 .tryme.in{position:absolute;left:50%;top:14px;margin:0;translate:-50% 0}
+body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .tryme svg{width:20px;height:20px;animation:trytap .9s ease-in-out infinite}
 .tryme.done{opacity:0;transform:translateY(-8px) scale(.9)}
 @keyframes tryglow{50%{box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink),0 0 22px 6px rgba(255,79,147,.55)}}
@@ -71,7 +72,7 @@ body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:cal
 /* level 1: the block tray and the Play button that follows you down */
 .lv-tray{position:absolute;z-index:3;left:12px;right:104px;bottom:12px;height:96px;box-sizing:border-box;padding:6px 10px;border:3px dashed var(--ink);border-radius:14px;background:rgba(255,243,214,.55);pointer-events:none}
 .lv-tray b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.lv-tray span{display:block;font-size:12px;font-weight:600;color:var(--soft)}
-.levels .toyblock{width:80px;height:38px;font-size:14px}
+.levels .toyblock{width:84px;height:40px;font-size:13px;padding-top:8px}.levels .hi .tray,.levels .jpath{display:none!important}
 .lv-play{display:none}
 .levels.lv-first:not(.playing) .lv-play.show{display:flex;align-items:center;gap:6px;position:fixed;z-index:31;right:12px;top:calc(96px + env(safe-area-inset-top));min-height:52px;padding:0 20px 0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--teal);color:#fff;font:700 18px Outfit,sans-serif;box-shadow:0 4px 0 var(--ink);animation:lvpop .4s cubic-bezier(.2,1.6,.4,1)}
 .lv-play svg{fill:#fff}@keyframes lvpop{from{transform:scale(.3)}}
