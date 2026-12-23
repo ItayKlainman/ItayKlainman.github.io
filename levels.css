@@ -2,7 +2,7 @@
 .lv-top,.lv-nav,.lv-sheet,.lv-more{display:none}
 body.levels{padding-top:calc(86px + env(safe-area-inset-top));padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .levels [data-lv]:not(.lv-on),.levels .torn,.levels nav.quick,.levels .skip{display:none!important}
-.levels #kids-game .cap,.levels #games .past,.levels #match3 .fine{display:none}
+.levels #kids-game .cap,.levels #games .past{display:none}
 .levels .lv-fold:not(.open),.levels #generator .behind h4{display:none}
 .levels .lv-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:700 15px Outfit,sans-serif}
 .lv-more svg{transition:transform .2s}.lv-more[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -150,3 +150,13 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .levels.playing .bar #play{left:12px;right:auto}
 .levels.playing #say{left:112px;right:12px}
 .levels.playing{background:rgb(255,186,73)} /* the room under the floor matches the level */
+/* round 3: the scene grows with the intro, so the piñata hangs below the text instead of on it */
+.levels #scene{min-height:0}
+.levels .hi{padding-bottom:560px}
+.levels.playing .bar #motion{visibility:hidden}
+/* generator on phones: "Make it a level" right under the board */
+.levels #lab .side .pen{order:-1}
+/* the CV row at the end of the section menu */
+.lv-card li.lv-cv a{width:100%;min-height:54px;display:flex;align-items:center;gap:12px;padding:0 12px;border:2px dashed var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:700 16px Outfit,system-ui,sans-serif;text-decoration:none}
+/* kids video: a strip under the picture, so the player's controls don't sit on the burned-in captions */
+.levels #kids-game video{aspect-ratio:16/10.6;background:#000;object-fit:contain;object-position:top}

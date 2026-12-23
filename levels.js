@@ -46,14 +46,15 @@
   const top = make('div', 'lv-top', `<button type="button" class="lv-which" aria-haspopup="dialog">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 2.6)}<span></span></button><div class="lv-dots" aria-hidden="true"></div>`);
   const nav = make('nav', 'lv-nav', `<button type="button" class="lv-back" aria-label="Previous level">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" class="lv-next"><span></span>${svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button>`);
   nav.setAttribute('aria-label', 'Levels');
-  const sheet = make('div', 'lv-sheet', `<div class="lv-card" role="dialog" aria-modal="true" aria-label="Pick a level"><div class="lv-head"><h2>Pick a level</h2><button type="button" class="lv-x" aria-label="Close">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div><ol></ol></div>`);
+  const sheet = make('div', 'lv-sheet', `<div class="lv-card" role="dialog" aria-modal="true" aria-label="Pick a level"><div class="lv-head"><h2>Pick a section</h2><button type="button" class="lv-x" aria-label="Close">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div><ol></ol></div>`);
   const dots = top.querySelector('.lv-dots'), list = sheet.querySelector('ol');
   for (let i = 0; i < N; i++) { dots.append(document.createElement('i')); const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${svg(ICON[LV[i].id] || '', 2.2)}</b><span><small>Level ${i + 1}</small>${LV[i].name}</span><em></em></button>`; li.firstChild.onclick = () => { menu(false); go(i); }; list.append(li); }
+  { const li = document.createElement('li'); li.className = 'lv-cv'; li.innerHTML = `<a href="Itay_Klainman_CV.pdf" target="_blank" rel="noopener"><b>${svg('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', 2.2)}</b><span>Read my CV</span></a>`; list.append(li); } // the CV is one tap away from anywhere
 
   function draw() {
     top.querySelector('.lv-which span').textContent = `${cur + 1}. ${LV[cur].name}`; top.querySelector('.lv-which').setAttribute('aria-label', `Level ${cur + 1} of ${N}: ${LV[cur].name}. Pick a level`);
     [...dots.children].forEach((d, i) => { d.className = i === cur ? 'cur' : seen.has(i) ? 'seen' : ''; });
-    [...list.children].forEach((li, i) => { const b = li.firstChild; b.classList.toggle('cur', i === cur); b.querySelector('em').textContent = seen.has(i) && i !== cur ? 'Seen' : ''; });
+    [...list.children].filter((li) => !li.classList.contains('lv-cv')).forEach((li, i) => { const b = li.firstChild; b.classList.toggle('cur', i === cur); b.querySelector('em').textContent = seen.has(i) && i !== cur ? 'Seen' : ''; });
     nav.querySelector('.lv-back').disabled = cur === 0;
     nav.querySelector('.lv-next span').textContent = cur < N - 1 ? `Next: ${LV[cur + 1].name}` : 'Email me';
   }
@@ -83,7 +84,7 @@
   Element.prototype.scrollIntoView = function (o) { if (on) { const i = of(this); if (i >= 0 && i !== cur) go(i, { keep: true }); } return into.call(this, o); };
 
   /* longer extras fold away behind a button on phones */
-  for (const [sel, label] of [['#generator .how ol:not(.steps)', 'How to play'], ['#generator .behind .pair', 'How I built it in Unity'], ['#match3 .duo ul', 'What I did there']]) {
+  for (const [sel, label] of [['#generator .how ol:not(.steps)', 'How to play'], ['#generator .behind .pair', 'How I built it in Unity'], ['#match3 .duo ul', 'What I did there'], ['#tiers', 'Pick a difficulty']]) {
     const el = $(sel); if (!el) continue; el.classList.add('lv-fold');
     const b = make('button', 'lv-more', `<span>${label}</span>${svg('<path d="M6 9l6 6 6-6"/>', 3)}`); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.onclick = () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open); if (open) dispatchEvent(new Event('resize')); }; el.before(b);
@@ -165,6 +166,7 @@
   // only change the class when needed: any change to it re-runs this observer
   new MutationObserver(() => { const c = document.body.classList; if (c.contains('playing') && c.contains('ready')) c.remove('ready'); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
+  document.querySelector('.ideas')?.addEventListener('click', (e) => { if (on && e.target.closest('button')) setTimeout(() => $('#toyroom')?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }), 60); });
   /* the 3D ideas scroll sideways on a phone: show that once */
   const ideas = document.querySelector('.ideas'); let hinted = false, peeking = false;
   if (ideas) { const h = make('p', 'lv-swipe', `Swipe for more ideas ${svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.6)}`); h.setAttribute('aria-hidden', 'true'); ideas.after(h); ideas.addEventListener('scroll', () => { if (!peeking) h.classList.add('done'); }, { passive: true }); }
