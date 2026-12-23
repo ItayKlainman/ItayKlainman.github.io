@@ -137,3 +137,16 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 @media(max-height:500px){.levels #name{font-size:clamp(48px,17vh,80px)}}
 @media(max-height:500px){body.levels{padding-top:calc(50px + env(safe-area-inset-top));padding-bottom:calc(54px + env(safe-area-inset-bottom))}.levels .bar{min-height:0;padding-block:6px}.levels #runaway{bottom:calc(56px + env(safe-area-inset-bottom))}}
 @media(max-height:500px){.levels .hi{padding-top:140px}}
+/* round 2: CV and Email stay on the first screen; the line about me comes right after them */
+.levels .hi{display:flex;flex-direction:column}
+.levels .hi .more{order:5;margin-top:18px}
+/* while playing, one short line under the top bar says what to do, and cheers at the door */
+.levels.playing #say{display:block;position:fixed;z-index:31;left:12px;right:120px;top:calc(100px + env(safe-area-inset-top));bottom:auto;margin:0;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font-size:14px;line-height:1.3}
+.levels.playing #say:empty{display:none}
+@media(max-height:500px){.levels.playing #say{top:calc(56px + env(safe-area-inset-top))}}
+/* the generator: "Draw your own" first, so it's never hidden off the edge */
+.levels .pics #draw{order:-1;margin-left:0}
+/* Stop stays where Play was, fixed on screen; the goal line sits beside it */
+.levels.playing .bar #play{left:12px;right:auto}
+.levels.playing #say{left:112px;right:12px}
+.levels.playing{background:rgb(255,186,73)} /* the room under the floor matches the level */

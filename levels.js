@@ -83,7 +83,7 @@
   Element.prototype.scrollIntoView = function (o) { if (on) { const i = of(this); if (i >= 0 && i !== cur) go(i, { keep: true }); } return into.call(this, o); };
 
   /* longer extras fold away behind a button on phones */
-  for (const [sel, label] of [['#generator .how ol:not(.steps)', 'How to play'], ['#generator .behind .pair', 'Behind the scenes: the Unity editor'], ['#match3 .duo ul', 'What I did there']]) {
+  for (const [sel, label] of [['#generator .how ol:not(.steps)', 'How to play'], ['#generator .behind .pair', 'How I built it in Unity'], ['#match3 .duo ul', 'What I did there']]) {
     const el = $(sel); if (!el) continue; el.classList.add('lv-fold');
     const b = make('button', 'lv-more', `<span>${label}</span>${svg('<path d="M6 9l6 6 6-6"/>', 3)}`); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.onclick = () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open); if (open) dispatchEvent(new Event('resize')); }; el.before(b);
@@ -96,7 +96,7 @@
   const scene = document.getElementById('scene'), blocks = [...document.querySelectorAll('.toyblock')], deskTray = document.querySelector('.hi .tray');
   const stairs = () => { // phones: three steps from the floor up to the buttons, on the free side of the piñata
     const s = scene.getBoundingClientRect(), go = document.querySelector('.hi .go')?.getBoundingClientRect(), F = scene.clientHeight, w = blocks[0].offsetWidth; if (!go) return;
-    const top = go.bottom - s.top, step = Math.min(130, (F - top) / 4), X = [16, Math.min(scene.clientWidth - w - 16, 16 + w + 40), 16];
+    const top = go.bottom - s.top, step = Math.min(120, (F - top) / 4), X = [10, 22, 10];
     blocks.forEach((b, i) => { b.style.left = `${X[i]}px`; b.style.top = `${F - step * (i + 1)}px`; window.blockPos?.set(b, [0, 0]); b.style.translate = ''; });
   };
   const shelve = () => {
