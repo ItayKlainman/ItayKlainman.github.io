@@ -99,7 +99,7 @@
   const shelve = () => {
     const box = on ? tray : deskTray; if (!box?.isConnected || document.body.classList.contains('playing')) return;
     const s = scene.getBoundingClientRect(), t = box.getBoundingClientRect(), y = box.querySelector('span').getBoundingClientRect().bottom + (on ? 6 : 12);
-    blocks.forEach((b, i) => { b.style.left = `${t.left - s.left + (on ? 10 : 12) + i * (b.offsetWidth + (on ? 8 : 10))}px`; b.style.top = `${y - s.top}px`; }); path();
+    blocks.forEach((b, i) => { if (!on && [...fill.values()].includes(b)) return; b.style.left = `${t.left - s.left + (on ? 10 : 12) + i * (b.offsetWidth + (on ? 8 : 10))}px`; b.style.top = `${y - s.top}px`; }); path();
   };
   addEventListener('resize', () => requestAnimationFrame(shelve)); document.fonts?.ready.then(() => requestAnimationFrame(shelve));
 
@@ -120,15 +120,44 @@
   }
   let pf = 0; document.addEventListener('pointermove', () => { if (!pf && document.body.classList.contains('calling')) pf = requestAnimationFrame(() => { pf = 0; path(); }); }, { passive: true });
 
-  /* the first platform you place: the character cheers and points at Play */
+  /* desktop: three dashed marks show a good spot for each platform, measured from the name so the layout keeps its shape at any width.
+     Drop a platform near a mark and it snaps on. With all three on their marks, Play lights up */
+  const SPOT = [[0.4, 0.56], [2.71, 1.78], [0.76, 3.63]], h1 = document.getElementById('name'), marks = SPOT.map(() => { const m = document.createElement('div'); m.className = 'mark'; m.textContent = 'Platform here'; m.setAttribute('aria-hidden', 'true'); scene.append(m); return m; });
+  // SPOT: [x from the name's right edge, y from its top], in units of the name's font size
+  const fill = new Map(); // mark -> platform on it
+  function setMarks() {
+    const hi = h1.offsetParent, fs = parseFloat(getComputedStyle(h1).fontSize), x0 = hi.offsetLeft + h1.offsetLeft + h1.offsetWidth, y0 = hi.offsetTop + h1.offsetTop, w = blocks[0].offsetWidth, h = blocks[0].offsetHeight;
+    const show = !on && innerWidth > 860 && x0 + SPOT[1][0] * fs + w < scene.clientWidth - 20;
+    marks.forEach((m, i) => { m.hidden = !show; m.style.cssText = `left:${x0 + SPOT[i][0] * fs}px;top:${y0 + SPOT[i][1] * fs}px;width:${w}px;height:${h}px`; });
+    fill.forEach((b, m) => put(b, m)); // platforms already on a mark move with it
+  }
+  const put = (b, m) => { b.style.left = m.style.left; b.style.top = m.style.top; window.blockPos?.set(b, [0, 0]); b.style.translate = ''; };
+  const near = (b) => { const r = b.getBoundingClientRect(); let best = null, d = 90; for (const m of marks) { if (m.hidden || (fill.has(m) && fill.get(m) !== b)) continue; const q = m.getBoundingClientRect(), k = Math.hypot(r.left - q.left, r.top - q.top); if (k < d) { d = k; best = m; } } return best; };
+  document.addEventListener('pointermove', (e) => { const b = e.buttons && e.target.closest?.('.toyblock'); marks.forEach((m) => m.classList.toggle('hot', !!b && near(b) === m)); }, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(setMarks)); document.fonts?.ready.then(() => requestAnimationFrame(setMarks)); requestAnimationFrame(setMarks);
+  document.getElementById('reset')?.addEventListener('click', () => { fill.clear(); marks.forEach((m) => m.classList.remove('full', 'hot')); document.body.classList.remove('ready'); requestAnimationFrame(shelve); });
+
+  /* each platform you place: the character reacts, and points at Play once the level is ready */
   let cheered = false;
-  window.placed = () => {
-    path(); if (cheered) return; cheered = true; const h = document.getElementById('hint'), say = h?.querySelector('.say'), g = h?.querySelector('.guide');
-    document.getElementById('say').textContent = 'Nice level! Now press Play'; if (!say) return; sfx('yum');
-    say.innerHTML = `Nice level! Now press Play${innerWidth > 860 && !on ? svg('<path d="M12 19V5M6 11l6-6 6 6"/>', 3) : ''}`;
+  const cheer = (text, big) => {
+    const h = document.getElementById('hint'), say = h?.querySelector('.say'), g = h?.querySelector('.guide'); document.getElementById('say').textContent = text; if (!say) return;
+    say.innerHTML = `${text}${big && innerWidth > 860 && !on ? svg('<path d="M12 19V5M6 11l6-6 6 6"/>', 3) : ''}`;
     say.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)' });
-    g?.animate([{ transform: 'none' }, { transform: 'translateY(-34px) rotate(-12deg)' }, { transform: 'none' }, { transform: 'translateY(-22px) rotate(10deg)' }, { transform: 'none' }], { duration: 900, easing: 'ease-out' });
+    g?.animate([{ transform: 'none' }, { transform: `translateY(${big ? -44 : -24}px) rotate(-12deg)` }, { transform: 'none' }, { transform: `translateY(${big ? -30 : -14}px) rotate(10deg)` }, { transform: 'none' }], { duration: big ? 1000 : 700, easing: 'ease-out' });
   };
+  window.placed = (b) => {
+    marks.forEach((m) => m.classList.remove('hot'));
+    for (const [m, x] of fill) if (x === b) { fill.delete(m); m.classList.remove('full'); }
+    const m = b && near(b);
+    if (m) { fill.set(m, b); put(b, m); m.classList.add('full'); b.animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,1.8,.4,1)' }); }
+    const n = fill.size, ready = n === marks.length && !marks[0].hidden; document.body.classList.toggle('ready', ready); path();
+    if (ready) { sfx('magic'); cheer('Perfect level! Now press Play', true); }
+    else if (m) { sfx('pop'); cheer(`${n} of 3 on the marks`); }
+    else if (!cheered) { sfx('yum'); cheer(marks[0].hidden ? 'Nice level! Now press Play' : 'Nice! Try the dotted marks', marks[0].hidden); }
+    cheered = true;
+  };
+  // only change the class when needed: any change to it re-runs this observer
+  new MutationObserver(() => { const c = document.body.classList; if (c.contains('playing') && c.contains('ready')) c.remove('ready'); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if ('IntersectionObserver' in window && document.getElementById('play')) new IntersectionObserver((e) => fab.classList.toggle('show', !e[0].isIntersecting)).observe(document.getElementById('play'));
 
   /* the 3D ideas scroll sideways on a phone: show that once */
