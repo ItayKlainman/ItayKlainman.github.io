@@ -129,16 +129,25 @@
   if (ideas) { const h = make('p', 'lv-swipe', `Swipe for more ideas ${svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.6)}`); h.setAttribute('aria-hidden', 'true'); ideas.after(h); ideas.addEventListener('scroll', () => { if (!peeking) h.classList.add('done'); }, { passive: true }); }
   const peek = () => { if (hinted || !ideas || still() || ideas.scrollWidth <= ideas.clientWidth) return; hinted = true; setTimeout(() => { peeking = true; ideas.scrollTo({ left: 90, behavior: 'smooth' }); setTimeout(() => ideas.scrollTo({ left: 0, behavior: 'smooth' }), 650); setTimeout(() => (peeking = false), 1500); }, 700); };
 
+  /* desktop: a small down arrow if nobody has scrolled after 4 seconds. It leaves on the first scroll and doesn't come back */
+  const cue = make('button', 'scrollcue', svg('<path d="M6 9l6 6 6-6"/>', 3)); cue.type = 'button'; cue.setAttribute('aria-label', 'Scroll down to my projects'); document.body.append(cue);
+  let scrolled = scrollY > 40; const gone = () => { scrolled = true; cue.classList.remove('show'); clearInterval(ct); };
+  addEventListener('scroll', () => { if (scrollY > 40) gone(); }, { passive: true });
+  const ct = setInterval(() => { if (scrolled) return; cue.classList.toggle('show', !on && !document.body.classList.contains('playing')); }, 1000);
+  cue.classList.add('wait'); setTimeout(() => cue.classList.remove('wait'), 4000);
+  cue.onclick = () => { gone(); document.querySelector('nav.quick')?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); };
+
   /* the candy jar and the sound button move into the top bar */
+  const motion = document.getElementById('motion'); // the "Turn on animations" button sits in the phone's Play bar
   const moved = ['jar', 'sound'].map((id) => { const e = document.getElementById(id); return e && { e, parent: e.parentNode, next: e.nextSibling }; }).filter(Boolean);
   function set(want) {
     if (want === on) return; on = want; document.body.classList.toggle('levels', on);
     if (on) {
-      document.body.append(top, nav, sheet, fab); moved.forEach(({ e }) => top.insertBefore(e, dots)); scene.append(tray); requestAnimationFrame(shelve);
+      document.body.append(top, nav, sheet, fab); moved.forEach(({ e }) => top.insertBefore(e, dots)); scene.append(tray); requestAnimationFrame(shelve); if (motion) scene.querySelector('.bar')?.append(motion);
       const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       go(t ? Math.max(0, of(t)) : 0, { quiet: true });
     } else {
-      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); top.remove(); nav.remove(); sheet.remove(); fab.remove(); tray.remove(); LV.forEach((l) => l.el.classList.remove('lv-on')); requestAnimationFrame(shelve);
+      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); if (motion && deskTray) deskTray.after(motion); top.remove(); nav.remove(); sheet.remove(); fab.remove(); tray.remove(); LV.forEach((l) => l.el.classList.remove('lv-on')); requestAnimationFrame(shelve);
     }
   }
   const mq = matchMedia('(max-width: 760px)'); set(mq.matches); if (!on) requestAnimationFrame(shelve); mq.addEventListener?.('change', (e) => set(e.matches));

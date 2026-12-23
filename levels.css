@@ -72,7 +72,7 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 /* level 1: the block tray and the Play button that follows you down */
 .lv-tray{position:absolute;z-index:3;left:12px;right:104px;bottom:12px;height:96px;box-sizing:border-box;padding:6px 10px;border:3px dashed var(--ink);border-radius:14px;background:rgba(255,243,214,.55);pointer-events:none}
 .lv-tray b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.lv-tray span{display:block;font-size:12px;font-weight:600;color:var(--soft)}
-.levels .toyblock{width:84px;height:40px;font-size:13px;padding-top:8px}.levels .hi .tray,.levels .jpath{display:none!important}
+.levels .toyblock{width:84px;height:40px;font-size:13px;padding-top:8px}.levels .hi .tray,.levels .jpath{display:none!important}.levels .bar #motion{order:3;margin:0;min-height:34px;font-size:14px}
 .lv-play{display:none}
 .levels.lv-first:not(.playing) .lv-play.show{display:flex;align-items:center;gap:6px;position:fixed;z-index:31;right:12px;top:calc(96px + env(safe-area-inset-top));min-height:52px;padding:0 20px 0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--teal);color:#fff;font:700 18px Outfit,sans-serif;box-shadow:0 4px 0 var(--ink);animation:lvpop .4s cubic-bezier(.2,1.6,.4,1)}
 .lv-play svg{fill:#fff}@keyframes lvpop{from{transform:scale(.3)}}
@@ -89,3 +89,9 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 
 .levels footer{min-height:calc(100svh - 170px)}
 .levels #rub{width:max-content;left:auto}
+
+/* desktop: the scroll arrow on the first screen */
+.scrollcue{position:fixed;z-index:21;left:50%;bottom:16px;translate:-50% 0;width:48px;height:48px;padding:0;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--ink);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.scrollcue.show:not(.wait){opacity:.92;visibility:visible}.scrollcue svg{animation:cuebob 1.4s ease-in-out infinite}.scrollcue:hover{background:var(--sun)}
+@keyframes cuebob{50%{transform:translateY(4px)}}
+.levels .scrollcue,.playing .scrollcue{display:none}.still .scrollcue svg{animation:none}
