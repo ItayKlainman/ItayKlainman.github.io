@@ -157,7 +157,7 @@ details{margin-top:16px}details[open]{padding-bottom:6px}summary{display:inline-
 </div></section>
 <div class="torn" style="--c:var(--rose);background-color:var(--sun)"></div>
 <section class="three" id="match3"><div class="wrap duo">
-  <div><div id="gems" role="group" aria-label="Small match-3 game"></div><div id="gembar" aria-hidden="true"><i></i></div><p id="gemgoal"></p><p id="gemsay" role="status">Drag a piece to line up three the same</p></div>
+  <div><div id="gems" role="group" aria-label="Small match-3 game"></div><div id="gembar" aria-hidden="true"><i></i></div><p id="gemgoal"></p><p id="gemsay" role="status">Line up three the same to pop them</p></div>
   <div><h2 class="t3">I've worked on match-3 too</h2>
     <h3>Torch Royale</h3><p class="when">Unity Developer at Vi Labs, 2024 to 2025</p>
     <p>A mobile match-3 game that came to our studio after four years of outsourced development. I was one of two programmers, with the CTO, and our job was to rebuild it for better retention and a lower cost per install.</p>
@@ -172,7 +172,6 @@ details{margin-top:16px}details[open]{padding-bottom:6px}summary{display:inline-
     <div class="page"><h3>SBS Games</h3><p>A 6-week bootcamp on making games with AI. I've taught 5 cohorts and wrote all the material. Students finish with their own game on itch.io.</p></div>
     <div class="page"><h3>Private tutoring</h3><p>I teach kids C#, Unity and logic through projects they build themselves, and how to debug, so they can solve the next problem on their own.</p></div>
     <button type="button" id="rub">Rub it out</button><button type="button" id="pen" aria-pressed="false">Draw</button></div>
-  <p class="psst">It's a notebook. You can scribble on it.</p>
   <div class="made-by"><h4>Games my students made</h4><p>These come from the first two courses, and more are on their way. Click one to play it.</p></div>
   <ul class="photos">
     <li><a href="https://shiri-blumenthal.itch.io/tardi-gretel" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1nLzI5NzI0NTIwLmpwZWc=/original/rTVM7r.jpeg" alt="" width="400" height="300" loading="lazy" referrerpolicy="no-referrer"><b>Tardi &amp; Gretel</b><span>by Shiri Blumenthal</span><small>A tardigrade and a teenager explore a mutated wilderness</small></a></li>
@@ -464,7 +463,7 @@ if (matchMedia('(prefers-reduced-motion:reduce)').matches) { const m = $('motion
     },
   };
 
-  const minis = [], played = new Set(); let raf = 0, last = 0; const tip = document.createElement('p'); tip.id = 'ministatus'; tip.setAttribute('role', 'status'); const IDLE = 'Touch an icon to play with it. These are little toys made for this page, not the real games'; tip.textContent = IDLE; list.after(tip);
+  const minis = [], played = new Set(); let raf = 0, last = 0; const tip = document.createElement('p'); tip.id = 'ministatus'; tip.setAttribute('role', 'status'); const IDLE = 'These are little toys made for this page, not the real games'; tip.textContent = IDLE; list.after(tip);
   const loop = (now) => {
     const dt = Math.min(0.035, (now - last) / 1000 || 0.016); last = now; let any = false;
     for (const m of minis) { m.fade = ease(m.fade, m.live ? 1 : 0, dt, 11); if (!m.live && m.fade < 0.01) { if (m.fade) { m.fade = 0; m.c.style.opacity = 0; } continue; } any = true; m.o.t += dt; m.toy.tick(dt, m.on); if (m.live && !m.on && !m.over && now - m.touched > 3200) m.live = false; const g = m.g, k = m.c.width / 100; g.setTransform(k, 0, 0, k, 0, 0); m.toy.draw(g); m.c.style.opacity = m.fade; }

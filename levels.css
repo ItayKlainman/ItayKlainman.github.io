@@ -95,3 +95,12 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .scrollcue.show:not(.wait){opacity:.92;visibility:visible}.scrollcue svg{animation:cuebob 1.4s ease-in-out infinite}.scrollcue:hover{background:var(--sun)}
 @keyframes cuebob{50%{transform:translateY(4px)}}
 .levels .scrollcue,.playing .scrollcue{display:none}.still .scrollcue svg{animation:none}
+
+/* desktop: where the candy counter goes when its corner is busy */
+#jar{transition:translate .3s cubic-bezier(.2,1.2,.4,1)}body:not(.levels) #jar.high{bottom:auto;top:18px}body:not(.levels) #jar.tuck{translate:calc(100% - 42px) 0}body:not(.levels) #jar.tuck:hover,body:not(.levels) #jar.tuck:focus-visible{translate:none}
+
+/* phones: match-3 starts with its heading; the teaching candy sits clear of the heading; the generator's board and first buses fit one screen */
+.levels #match3 .duo{display:flex;flex-direction:column;align-items:stretch;gap:0}.levels #match3 .duo>div:last-child{display:contents}.levels #match3 .t3{order:-1;margin-bottom:18px}
+.levels #teaching>.candy{top:auto!important;bottom:18px}
+.levels #lab .pics{flex-wrap:nowrap;overflow-x:auto;margin-inline:-10px;padding:2px 10px 4px;scrollbar-width:none}.levels #lab .pics button{flex:none}.levels #lab .pics #draw{margin-left:0}
+.levels #lab .tryme{margin:6px 0 8px 4px}.levels #board{max-width:330px;margin-inline:auto}.levels #lab .spots{max-width:330px;margin-inline:auto}.levels #lab .status{min-height:44px;padding:6px 10px;margin-top:4px}.levels #lab .queue{margin-top:8px}

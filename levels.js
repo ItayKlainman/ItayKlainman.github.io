@@ -14,10 +14,13 @@
     const t = document.createElement('span'); t.className = 'tryme'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `${FINGER}Try me: ${say}`; if (inside) { t.classList.add('in'); el.append(t); } else el.before(t);
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
+  // the line under the first screen also mentions the piñata: once its tag shows, one hint is enough
+  const say0 = document.getElementById('say'), first = say0?.textContent, hushSay = () => { if (say0 && say0.textContent === first) say0.textContent = ''; };
+  if (matchMedia('(max-width: 760px)').matches) hushSay();
   // the piñata's tag waits, so "Press Play" is the first thing you read: it shows after your first run, or after a while
   const pt = document.querySelector('#hang>.tryme');
   if (pt && !matchMedia('(max-width: 760px)').matches) {
-    pt.classList.add('later'); const show = () => { pt.classList.remove('later'); mo.disconnect(); };
+    pt.classList.add('later'); const show = () => { pt.classList.remove('later'); mo.disconnect(); hushSay(); };
     const mo = new MutationObserver(() => { if (!document.body.classList.contains('playing') && !document.body.classList.contains('calling')) show(); });
     mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); setTimeout(show, 14000);
   }
@@ -136,6 +139,14 @@
   const ct = setInterval(() => { if (scrolled) return; cue.classList.toggle('show', !on && !document.body.classList.contains('playing')); }, 1000);
   cue.classList.add('wait'); setTimeout(() => cue.classList.remove('wait'), 4000);
   cue.onclick = () => { gone(); document.querySelector('nav.quick')?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); };
+
+  /* desktop: the candy counter steps aside when it would cover something (the shop's coins, text, a hidden candy) */
+  const jar = document.getElementById('jar'), BUSY = 'p,li,a,button,h1,h2,h3,h4,img,video,summary,dt,dd,.till,.candy,#shelf canvas,#gems,.lab,.tryme,.pipe';
+  const busyAt = (r) => { for (const fx of [0.08, 0.5, 0.92]) for (const fy of [0.15, 0.85]) for (const e of document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)) { if (e === jar || jar.contains(e) || e.closest('#scene,.scrollcue,#toast')) continue; if (e.matches(BUSY)) return true; } return false; };
+  let jt = 0; const dodge = () => { jt = 0; if (on || !jar || document.body.classList.contains('playing')) { jar?.classList.remove('high', 'tuck'); return; }
+    const w = jar.offsetWidth, h = jar.offsetHeight, low = { left: innerWidth - 18 - w, top: innerHeight - 18 - h, width: w, height: h };
+    const want = !busyAt(low) ? '' : !busyAt({ ...low, top: 18 }) ? 'high' : 'tuck'; jar.classList.toggle('high', want === 'high'); jar.classList.toggle('tuck', want === 'tuck'); };
+  addEventListener('scroll', () => { if (!jt) jt = requestAnimationFrame(dodge); }, { passive: true }); addEventListener('resize', () => { if (!jt) jt = requestAnimationFrame(dodge); });
 
   /* the candy jar and the sound button move into the top bar */
   const motion = document.getElementById('motion'); // the "Turn on animations" button sits in the phone's Play bar
