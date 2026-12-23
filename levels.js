@@ -15,7 +15,7 @@
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
 
-  const LV = [['scene', 'Start'], ['generator', 'Level generator'], ['projects', 'Level tools in Unity'], ['voxels', 'Text to 3D level'], ['kids-game', '3D game for kids'], ['games', 'Studio games'], ['teaching', 'Teaching'], ['match3', 'Match-3'], ['contact', "Let's talk"]]
+  const LV = [['scene', 'Start'], ['generator', 'Level generator'], ['projects', 'Level tools in Unity'], ['voxels', 'Text to 3D level'], ['kids-game', '3D game for kids'], ['games', 'Studio games'], ['match3', 'Match-3'], ['teaching', 'Teaching'], ['contact', "Let's talk"]]
     .map(([id, name]) => ({ id, name, el: document.getElementById(id) })).filter((l) => l.el);
   const ICON = { // simple line icons, one per level
     scene: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', generator: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>',
