@@ -70,9 +70,9 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .levels .door{right:14px}
 
 /* level 1: the block tray and the Play button that follows you down */
-.lv-tray{position:absolute;z-index:3;left:12px;right:104px;bottom:12px;height:96px;box-sizing:border-box;padding:6px 10px;border:3px dashed var(--ink);border-radius:14px;background:rgba(255,243,214,.55);pointer-events:none}
+.lv-tray{position:absolute;z-index:3;left:12px;right:104px;bottom:12px;height:110px;box-sizing:border-box;padding:6px 10px;border:3px dashed var(--ink);border-radius:14px;background:rgba(255,243,214,.55);pointer-events:none}
 .lv-tray b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.lv-tray span{display:block;font-size:12px;font-weight:600;color:var(--soft)}
-.levels .toyblock{width:84px;height:40px;font-size:13px;padding-top:8px}.levels .hi .tray,.levels .jpath{display:none!important}.levels .bar #motion{order:3;margin:0;min-height:34px;font-size:14px}
+.levels .toyblock{width:80px;height:40px;font-size:12px;padding-top:8px}.levels .hi .tray,.levels .jpath{display:none!important}.levels .bar #motion{order:3;margin:0;min-height:34px;font-size:14px}
 .lv-play{display:none}
 .levels.lv-first:not(.playing) .lv-play.show{display:flex;align-items:center;gap:6px;position:fixed;z-index:31;right:12px;top:calc(96px + env(safe-area-inset-top));min-height:52px;padding:0 20px 0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--teal);color:#fff;font:700 18px Outfit,sans-serif;box-shadow:0 4px 0 var(--ink);animation:lvpop .4s cubic-bezier(.2,1.6,.4,1)}
 .lv-play svg{fill:#fff}@keyframes lvpop{from{transform:scale(.3)}}
@@ -104,3 +104,9 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .levels #teaching>.candy{top:auto!important;bottom:18px}
 .levels #lab .pics{flex-wrap:nowrap;overflow-x:auto;margin-inline:-10px;padding:2px 10px 4px;scrollbar-width:none}.levels #lab .pics button{flex:none}.levels #lab .pics #draw{margin-left:0}
 .levels #lab .tryme{margin:6px 0 8px 4px}.levels #board{max-width:330px;margin-inline:auto}.levels #lab .spots{max-width:330px;margin-inline:auto}.levels #lab .status{min-height:44px;padding:6px 10px;margin-top:4px}.levels #lab .queue{margin-top:8px}
+
+/* the Play button inside the Level editor tray */
+.tplay{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;vertical-align:middle;min-height:36px;margin-left:2px;padding:0 14px 0 10px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:700 16px Outfit,sans-serif;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.tplay svg{width:16px;height:16px;fill:#fff}.tplay:hover{filter:brightness(1.12)}.tplay:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
+.calling .tplay{animation:knock 1.5s infinite}.still .tplay{animation:none}.playing .tplay{visibility:hidden}
+.lv-tray .tplay{min-height:30px;font-size:13px;padding:0 10px 0 8px}.lv-tray .tplay svg{width:13px;height:13px}

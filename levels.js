@@ -87,9 +87,13 @@
     b.onclick = () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open); if (open) dispatchEvent(new Event('resize')); }; el.before(b);
   }
 
+  /* the Play button inside the Level editor tray: step 2 is the button itself */
+  const PLAYBTN = `<button type="button" class="tplay" data-quiet>${svg('<path d="M7 4v16l13-8z"/>', 2.4)}Press Play</button>`;
+  document.addEventListener('click', (e) => { if (e.target.closest?.('.tplay')) document.getElementById('play')?.click(); });
+
   /* level 1: the platforms start in a "Level editor" tray (under the buttons on desktop, at the bottom on a phone), and Play stays in reach */
   const scene = document.getElementById('scene'), blocks = [...document.querySelectorAll('.toyblock')], deskTray = document.querySelector('.hi .tray');
-  const tray = make('div', 'lv-tray', '<b>Level editor</b><span>1. Place the platforms. 2. Press Play.</span>'); tray.setAttribute('aria-hidden', 'true');
+  const tray = make('div', 'lv-tray', `<b>Level editor</b><span>1. Place the platforms. 2. ${PLAYBTN}</span>`); tray.setAttribute('aria-hidden', 'true');
   const fab = make('button', 'lv-play', `${svg('<path d="M7 4v16l13-8z"/>', 2.4)}<span>Play</span>`); fab.type = 'button';
   fab.onclick = () => document.getElementById('play')?.click();
   const shelve = () => {
@@ -141,8 +145,8 @@
   cue.onclick = () => { gone(); document.querySelector('nav.quick')?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); };
 
   /* desktop: the candy counter steps aside when it would cover something (the shop's coins, text, a hidden candy) */
-  const jar = document.getElementById('jar'), BUSY = 'p,li,a,button,h1,h2,h3,h4,img,video,summary,dt,dd,.till,.candy,#shelf canvas,#gems,.lab,.tryme,.pipe';
-  const busyAt = (r) => { for (const fx of [0.08, 0.5, 0.92]) for (const fy of [0.15, 0.85]) for (const e of document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)) { if (e === jar || jar.contains(e) || e.closest('#scene,.scrollcue,#toast')) continue; if (e.matches(BUSY)) return true; } return false; };
+  const jar = document.getElementById('jar'), BUSY = 'p,li,a,button,input,label,h1,h2,h3,h4,img,video,summary,dt,dd,.till,.candy,#shelf canvas,#gems,.lab,.tryme,.pipe';
+  const busyAt = (r) => { for (const fx of [0.08, 0.5, 0.92]) for (const fy of [0.15, 0.85]) for (const e of document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)) { if (e === jar || jar.contains(e) || e.closest('.scrollcue,#toast')) continue; if (e.matches(BUSY)) return true; } return false; };
   let jt = 0; const dodge = () => { jt = 0; if (on || !jar || document.body.classList.contains('playing')) { jar?.classList.remove('high', 'tuck'); return; }
     const w = jar.offsetWidth, h = jar.offsetHeight, low = { left: innerWidth - 18 - w, top: innerHeight - 18 - h, width: w, height: h };
     const want = !busyAt(low) ? '' : !busyAt({ ...low, top: 18 }) ? 'high' : 'tuck'; jar.classList.toggle('high', want === 'high'); jar.classList.toggle('tuck', want === 'tuck'); };
