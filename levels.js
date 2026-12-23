@@ -1,6 +1,7 @@
 /* On phones the page plays as levels: one section per screen, Next and Back at the bottom,
    a level menu at the top. On wider screens it stays one long page. Also adds the "Try me" tags. */
 (() => {
+  const PHONE = '(max-width: 760px), (max-height: 500px) and (pointer: coarse)'; // phones, also held sideways
   const $ = (s) => document.querySelector(s), sfx = window.sfx || (() => {}), still = () => document.documentElement.classList.contains('still');
   const svg = (d, w = 3, c = 'currentColor') => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const FINGER = svg('<path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/>', 2.2);
@@ -8,18 +9,19 @@
   /* "Try me" on every demo; it goes away once you've tried it */
   // [where the tag goes, what it says, the demo that dismisses it, 'in']. Most sit just above their demo; 'in' puts it on top of a 3D view,
   // so it never becomes an extra item in a grid layout
-  const TRY = [['#hang', 'Smash the piñata', '#hang', 'in'], ['#lab .play', 'Tap a bus', '#lab'], ['#toyroom', 'Tap it to break it', '#toyroom', 'in'], ['#shelf', 'Give the customer a toy', '#shelf'], ['#games .games', 'Tap a game to play it', '#games .games'], ['#teaching .book', matchMedia('(pointer:coarse)').matches ? 'Tap Draw, then scribble' : 'Scribble on it', '#teaching .book'], ['#gems', 'Swap two pieces', '#gems'], ['#purr', 'Tap the owl', '#contact']];
+  const TRY = [['#hang', 'Smash the piñata', '#hang', 'in'], ['#lab .play', matchMedia('(pointer:coarse)').matches ? 'Tap a bus below the picture' : 'Click a bus below the picture', '#lab'], ['#toyroom', 'Tap it to break it', '#toyroom', 'in'], ['#shelf', 'Give the customer a toy', '#shelf'], ['#games .games', 'Tap a game to play it', '#games .games'], ['#teaching .book', matchMedia('(pointer:coarse)').matches ? 'Tap Draw, then scribble' : 'Scribble on it', '#teaching .book'], ['#gems', 'Swap two pieces', '#gems'], ['#purr', 'Tap the owl', '#contact']];
+  const phone0 = matchMedia(PHONE).matches;
   for (const [sel, say, demo, inside] of TRY) {
-    const el = $(sel), d = $(demo); if (!el || !d) continue;
+    const el = $(sel), d = $(demo); if (!el || !d || (phone0 && sel !== '#lab .play')) continue;
     const t = document.createElement('span'); t.className = 'tryme'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `${FINGER}Try me: ${say}`; if (inside) { t.classList.add('in'); el.append(t); } else el.before(t);
     d.addEventListener('pointerdown', () => { t.classList.add('done'); setTimeout(() => (t.hidden = true), 450); }, { once: true });
   }
   // the line under the first screen also mentions the piñata: once its tag shows, one hint is enough
   const say0 = document.getElementById('say'), first = say0?.textContent, hushSay = () => { if (say0 && say0.textContent === first) say0.textContent = ''; };
-  if (matchMedia('(max-width: 760px)').matches) hushSay();
+  if (matchMedia(PHONE).matches) hushSay();
   // the piñata's tag waits, so "Press Play" is the first thing you read: it shows after your first run, or after a while
   const pt = document.querySelector('#hang>.tryme');
-  if (pt && !matchMedia('(max-width: 760px)').matches) {
+  if (pt && !matchMedia(PHONE).matches) {
     pt.classList.add('later'); const show = () => { pt.classList.remove('later'); mo.disconnect(); hushSay(); };
     const mo = new MutationObserver(() => { if (!document.body.classList.contains('playing') && !document.body.classList.contains('calling')) show(); });
     mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); setTimeout(show, 14000);
@@ -88,16 +90,18 @@
   }
 
   /* the Play button inside the Level editor tray: step 2 is the button itself */
-  const PLAYBTN = `<button type="button" class="tplay" data-quiet>${svg('<path d="M7 4v16l13-8z"/>', 2.4)}Press Play</button>`;
   document.addEventListener('click', (e) => { if (e.target.closest?.('.tplay')) document.getElementById('play')?.click(); });
 
-  /* level 1: the platforms start in a "Level editor" tray (under the buttons on desktop, at the bottom on a phone), and Play stays in reach */
+  /* level 1: on desktop the platforms start in a "Level editor" tray under the buttons. On a phone they wait as stairs and show when you press Play */
   const scene = document.getElementById('scene'), blocks = [...document.querySelectorAll('.toyblock')], deskTray = document.querySelector('.hi .tray');
-  const tray = make('div', 'lv-tray', `<b>Level editor</b><span>1. Place the platforms. 2. ${PLAYBTN}</span>`); tray.setAttribute('aria-hidden', 'true');
-  const fab = make('button', 'lv-play', `${svg('<path d="M7 4v16l13-8z"/>', 2.4)}<span>Play</span>`); fab.type = 'button';
-  fab.onclick = () => document.getElementById('play')?.click();
+  const stairs = () => { // phones: three steps from the floor up to the buttons, on the free side of the piñata
+    const s = scene.getBoundingClientRect(), go = document.querySelector('.hi .go')?.getBoundingClientRect(), F = scene.clientHeight, w = blocks[0].offsetWidth; if (!go) return;
+    const top = go.bottom - s.top, step = Math.min(130, (F - top) / 4), X = [16, Math.min(scene.clientWidth - w - 16, 16 + w + 40), 16];
+    blocks.forEach((b, i) => { b.style.left = `${X[i]}px`; b.style.top = `${F - step * (i + 1)}px`; window.blockPos?.set(b, [0, 0]); b.style.translate = ''; });
+  };
   const shelve = () => {
-    const box = on ? tray : deskTray; if (!box?.isConnected || document.body.classList.contains('playing')) return;
+    if (document.body.classList.contains('playing')) return; if (on) return stairs();
+    const box = deskTray; if (!box?.isConnected) return;
     const s = scene.getBoundingClientRect(), t = box.getBoundingClientRect(), y = box.querySelector('span').getBoundingClientRect().bottom + (on ? 6 : 12);
     blocks.forEach((b, i) => { if (!on && [...fill.values()].includes(b)) return; b.style.left = `${t.left - s.left + (on ? 10 : 12) + i * (b.offsetWidth + (on ? 8 : 10))}px`; b.style.top = `${y - s.top}px`; }); path();
   };
@@ -126,8 +130,10 @@
   // SPOT: [x from the name's right edge, y from its top], in units of the name's font size
   const fill = new Map(); // mark -> platform on it
   function setMarks() {
-    const hi = h1.offsetParent, fs = parseFloat(getComputedStyle(h1).fontSize), x0 = hi.offsetLeft + h1.offsetLeft + h1.offsetWidth, y0 = hi.offsetTop + h1.offsetTop, w = blocks[0].offsetWidth, h = blocks[0].offsetHeight;
+    const hi = h1.offsetParent; if (!hi) { marks.forEach((m) => (m.hidden = true)); return; }
+    const fs = parseFloat(getComputedStyle(h1).fontSize), x0 = hi.offsetLeft + h1.offsetLeft + h1.offsetWidth, y0 = hi.offsetTop + h1.offsetTop, w = blocks[0].offsetWidth, h = blocks[0].offsetHeight;
     const show = !on && innerWidth > 860 && x0 + SPOT[1][0] * fs + w < scene.clientWidth - 20;
+    const lbl = deskTray?.querySelector('span')?.firstChild; if (lbl?.nodeType === 3) lbl.nodeValue = show ? '1. Drag to the marks. 2. ' : '1. Drag them anywhere. 2. ';
     marks.forEach((m, i) => { m.hidden = !show; m.style.cssText = `left:${x0 + SPOT[i][0] * fs}px;top:${y0 + SPOT[i][1] * fs}px;width:${w}px;height:${h}px`; });
     fill.forEach((b, m) => put(b, m)); // platforms already on a mark move with it
   }
@@ -158,7 +164,6 @@
   };
   // only change the class when needed: any change to it re-runs this observer
   new MutationObserver(() => { const c = document.body.classList; if (c.contains('playing') && c.contains('ready')) c.remove('ready'); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if ('IntersectionObserver' in window && document.getElementById('play')) new IntersectionObserver((e) => fab.classList.toggle('show', !e[0].isIntersecting)).observe(document.getElementById('play'));
 
   /* the 3D ideas scroll sideways on a phone: show that once */
   const ideas = document.querySelector('.ideas'); let hinted = false, peeking = false;
@@ -182,18 +187,20 @@
   addEventListener('scroll', () => { if (!jt) jt = requestAnimationFrame(dodge); }, { passive: true }); addEventListener('resize', () => { if (!jt) jt = requestAnimationFrame(dodge); });
 
   /* the candy jar and the sound button move into the top bar */
+  if (jar) { const has = () => jar.classList.toggle('has', !/^0\b/.test(jar.textContent.trim())); new MutationObserver(has).observe(jar, { childList: true, characterData: true, subtree: true }); has(); }
   const motion = document.getElementById('motion'); // the "Turn on animations" button sits in the phone's Play bar
   const moved = ['jar', 'sound'].map((id) => { const e = document.getElementById(id); return e && { e, parent: e.parentNode, next: e.nextSibling }; }).filter(Boolean);
   function set(want) {
     if (want === on) return; on = want; document.body.classList.toggle('levels', on);
     if (on) {
-      document.body.append(top, nav, sheet, fab); moved.forEach(({ e }) => top.insertBefore(e, dots)); scene.append(tray); requestAnimationFrame(shelve); if (motion) scene.querySelector('.bar')?.append(motion);
+      const seenAt = booted ? LV.findIndex((l) => { const r = l.el.getBoundingClientRect(); return r.top <= innerHeight * 0.4 && r.bottom > innerHeight * 0.4; }) : -1;
+      document.body.append(top, nav, sheet); moved.forEach(({ e }) => top.insertBefore(e, dots)); requestAnimationFrame(shelve); if (motion) scene.querySelector('.bar')?.append(motion);
       const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      go(t ? Math.max(0, of(t)) : 0, { quiet: true });
+      go(seenAt >= 0 ? seenAt : t ? Math.max(0, of(t)) : 0, { quiet: true });
     } else {
-      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); if (motion && deskTray) deskTray.after(motion); top.remove(); nav.remove(); sheet.remove(); fab.remove(); tray.remove(); LV.forEach((l) => l.el.classList.remove('lv-on')); requestAnimationFrame(shelve);
+      moved.forEach(({ e, parent, next }) => parent.insertBefore(e, next)); if (motion && deskTray) deskTray.after(motion); const back = LV[cur]?.el; top.remove(); nav.remove(); sheet.remove(); LV.forEach((l) => l.el.classList.remove('lv-on')); requestAnimationFrame(shelve); if (cur) requestAnimationFrame(() => into.call(back, { block: 'start' }));
     }
   }
-  const mq = matchMedia('(max-width: 760px)'); set(mq.matches); if (!on) requestAnimationFrame(shelve); mq.addEventListener?.('change', (e) => set(e.matches));
+  let booted = false; const mq = matchMedia(PHONE); set(mq.matches); booted = true; if (!on) requestAnimationFrame(shelve); mq.addEventListener?.('change', (e) => set(e.matches));
   window.levels = { go: (i) => on && go(i), get on() { return on; } };
 })();

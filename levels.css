@@ -110,3 +110,30 @@ body:not(.levels) #hang>.tryme{top:44%}.tryme.later{opacity:0;visibility:hidden}
 .tplay svg{width:16px;height:16px;fill:#fff}.tplay:hover{filter:brightness(1.12)}.tplay:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
 .calling .tplay{animation:knock 1.5s infinite}.still .tplay{animation:none}.playing .tplay{visibility:hidden}
 .lv-tray .tplay{min-height:30px;font-size:13px;padding:0 10px 0 8px}.lv-tray .tplay svg{width:13px;height:13px}
+
+/* phones, calmer first screen: no sliders, the jar shows once it has a candy, and the line about me is back */
+.levels .bar label.toy{display:none}
+.levels .hi .more{display:block;max-width:none}
+.levels .lv-top #jar:not(.has){display:none}
+/* the platforms wait as stairs and show up only while playing; nothing to drag, so nothing gets lost under the bar */
+.levels:not(.playing) .toyblock{visibility:hidden}
+.levels .toyblock{pointer-events:none}
+.levels.playing #scene{margin-bottom:130px} /* room to scroll the floor above the touch controls */
+/* contact on phones: email, LinkedIn, CV. The owl and the joke stay on desktop */
+.levels #den,.levels #purr,.levels #contact li:has(#quit){display:none}
+.levels #generator .behind .film{display:none}
+/* the runaway bus drives above the bottom bar */
+.levels #runaway{z-index:31;bottom:calc(86px + env(safe-area-inset-bottom))}
+/* a vertical swipe over the match-3 board scrolls the page; sideways swaps, taps swap any way */
+@media(pointer:coarse){body #gems{touch-action:pan-y}}
+.mark[hidden]{display:none!important}
+.levels #say{display:none} /* one hint at a time: the character speaks for itself */
+/* phones held sideways: slimmer bars, so the level gets most of the short screen */
+@media(max-height:500px){.levels .lv-top{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.levels .lv-dots{display:none}.levels .lv-top>*,.levels .lv-top #jar,.levels .lv-top #sound{min-height:38px!important;height:38px}.levels .lv-nav{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.levels .lv-nav button{min-height:40px!important;height:40px}}
+/* while playing, Stop stays on screen even when the camera follows you down */
+.levels.playing .bar #play{position:fixed;z-index:31;right:12px;top:calc(98px + env(safe-area-inset-top))}
+@media(max-height:500px){.levels.playing .bar #play{top:calc(56px + env(safe-area-inset-top))}}
+.levels .bar{min-height:104px;align-content:center} /* keeps the name below the banner now that the sliders are gone */
+@media(max-height:500px){.levels #name{font-size:clamp(48px,17vh,80px)}}
+@media(max-height:500px){body.levels{padding-top:calc(50px + env(safe-area-inset-top));padding-bottom:calc(54px + env(safe-area-inset-bottom))}.levels .bar{min-height:0;padding-block:6px}.levels #runaway{bottom:calc(56px + env(safe-area-inset-bottom))}}
+@media(max-height:500px){.levels .hi{padding-top:140px}}
